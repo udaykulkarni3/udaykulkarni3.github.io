@@ -99,6 +99,32 @@
   .repo p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
   .pill { font: 11px var(--mono); border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; color: var(--muted); white-space: nowrap; }
 
+  .filter { margin-top: 36px; width: 100%; max-width: 420px; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); font: 15px var(--body); }
+  .filter::placeholder { color: var(--muted); }
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 24px; }
+  .proj { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 22px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; text-decoration: none; transition: transform .25s, border-color .25s; }
+  .proj:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .proj .top { display: flex; justify-content: space-between; gap: 10px; align-items: center; font: 12px var(--mono); color: var(--accent); letter-spacing: .06em; }
+  .proj h3 { font-size: 19px; line-height: 1.2; }
+  .proj p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .proj .go { font: 12.5px var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+  .proj[hidden], #privbox[hidden] { display: none; }
+  .ctabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
+  .ctabs button { font: 500 15px var(--body); padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line);
+    background: none; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
+  .ctabs button:hover { color: var(--ink); }
+  .ctabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #06231a; font-weight: 600; }
+  .lede a { color: var(--accent); }
+  #privbox { margin-top: 40px; }
+  #privbox h3 { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  #privbox .chips { margin-top: 14px; }
+  .chips a { font: 12.5px var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; color: var(--muted); text-decoration: none; }
+  .chips a:hover { color: var(--ink); border-color: var(--accent); }
+  .count { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  @media (max-width: 420px) { .projects { grid-template-columns: 1fr; } }
+
   .contact { text-align: left; border-bottom: 0; }
   .contact h2 { max-width: 16ch; }
   footer { padding: 28px var(--edge); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
@@ -117,7 +143,8 @@
   <a class="brand" href="#top">Uday Kulkarni</a>
   <ul>
     <li><a href="#research">Research</a></li>
-    <li><a href="#results">Results</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li class="opt"><a href="#results">Results</a></li>
     <li class="opt"><a href="#code">Code</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -172,6 +199,21 @@
         <p>Weights are converted to 8-bit or 4-bit integers with per-channel or per-tensor scaling. No retraining is needed after the LoRA step.</p>
         <code class="eq">scaleᵢ = (max Wᵢ − min Wᵢ) / (2ᵇ − 1)</code>
       </article>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="eyebrow reveal">Courses</div>
+    <h2 class="reveal">Course projects.</h2>
+    <p class="lede reveal">Team projects from my courses at KLE Technological University. Pick a course to see each project, how it works and where its code lives.</p>
+    <div class="ctabs reveal" id="ctabs" role="tablist" aria-label="Courses"></div>
+    <p class="lede" id="cnote"></p>
+    <input class="filter" id="pfilter" type="search" placeholder="Filter projects…" aria-label="Filter projects">
+    <div class="count" id="pcount" aria-live="polite"></div>
+    <div class="projects" id="projects" role="tabpanel"></div>
+    <div id="privbox">
+      <h3>Private repositories · open for organization members</h3>
+      <div class="chips" id="priv"></div>
     </div>
   </section>
 
@@ -280,6 +322,82 @@ for (const m of METRICS) {
   });
   card.append(h, rows); host.append(card);
 }
+
+// Courses: each course is a GitHub organization; an entry is [repo, title, team, language, how it works].
+// An empty last field marks a private repository, which is listed by name only.
+const PROJECTS = [
+  ['A_div_Team_4_Faculty_Appraisal_Management_System', 'Faculty Appraisal Management System', 'Team 4 · A Div', 'Python', 'A governed multi-agent workflow for the annual faculty appraisal. Agents collect, validate, evaluate and report performance across research, teaching-learning and administration.'],
+  ['kle-faculty-appraisal', 'KLE Faculty Appraisal', '', 'Python', 'A local-first appraisal prototype. LangGraph coordinates the flow from plans and activity claims to evidence, policy-based calculation and reports, stored in SQLite. People verify evidence and approve.'],
+  ['Team-11-A-Div-Artifact-15-Executive-Decision-Support-System', 'Executive Decision Support System', 'Team 11 · A Div', 'Jupyter Notebook', 'Turns one free-text request from leadership into an approved, reversible decision brief. Agents fix scope and KPIs first, reconcile department figures by record ID and attach a source to every number.'],
+  ['Online_Course_Examination_System_Agent-Team-05-A-Div', 'AURA: Online Course Examination System Agent', 'Team 5 · A Div', 'TypeScript', 'Drafts syllabus-grounded exam questions with citations. Faculty review the drafts and the Controller of Examinations approves blueprints and releases results. Includes an exam runner, a proctor companion and an isolated coding judge.'],
+  ['Online-Course-Examination-System-Team03-B-Div', 'Online Course Examination System', 'Team 3 · B Div', 'Python', 'An agentic system that supports the online examination lifecycle. The repository also holds the team\'s course assignments.'],
+  ['Research-Assistant-Agent', 'ResearchGenie: Research Assistant Agent', 'Team 7 · B Div', 'Python', 'A local-first agent that turns a research question into an evidence-grounded, citation-verified paper draft. It runs on a laptop GPU by default, so no data leaves the machine.'],
+  ['Research-Assistant-Agent-Team09-A-div', 'Research Assistant Agent', 'Team 9 · A Div', 'Python', ''],
+  ['Research-Intelligence-and-Publication-Analytics-Portal', 'Research Intelligence & Publication Analytics Portal', 'Team 2 · B Div', 'HTML', 'Keeps faculty publication and citation records in one place. It reconciles Google Scholar, Scopus and Web of Science, finds duplicates, computes citation metrics from verified records and prepares NIRF/NAAC-oriented reports.'],
+  ['Research-Intelligence-and-Publication-Analytics-Portal-Team-A10', 'Research Intelligence & Publication Analytics Portal', 'Team 10 · A Div', 'Python', 'A local portal that joins publication records, citation analytics, source evidence and academic review in one workflow. HoDs, the Dean and the Research Office review reports before publication.'],
+  ['Research-Grant-Management-System--B13', 'GrantOffice: Research Grant Management System', 'Team 13 · B Div', 'JavaScript', 'A grant workspace covering faculty intake, funding-call discovery, literature search, proposal drafting and budget validation. Agents draft and flag; the Dean R&D or Research Office approves.'],
+  ['InternTrack', 'InternTrack', 'Team 11 · B Div', 'Python', 'Tracks the 8th-semester internship lifecycle. A LangGraph state machine and agent swarms handle applications, with a memory engine, grounding, faculty approval gates and an audit trail.'],
+  ['Team-8-Adiv-Internship-Application-and-Tracking-Portal', 'Internship Application and Tracking Portal', 'Team 8 · A Div', 'Python', 'Students discover internships, check eligibility, apply and track progress. HoDs and coordinators review, approve and manage offer letters. Built with LangChain, LangGraph, swarms, MCP and the Gemini API.'],
+  ['Placement-Readiness-Career-Intelligence-Portal', 'Placement Readiness & Career Intelligence Portal', '', 'Python', 'A coordinator plans each run and specialist agents parse the resume, analyse skill gaps and coding activity, match recruitment drives and build a roadmap with mock-interview practice. The Placement Cell approves every plan.'],
+  ['agentic_ai_project', 'ASCEND: Placement Readiness Portal', 'Team 12', 'Python', 'Combines resume and job-description analysis, public coding profiles, Gemini practice, isolated coding assessments and camera and microphone mock interviews. Validation and placement-officer approval control what is published.'],
+  ['student-success-early-warning-system', 'AURA: Student Success & Early Warning System', '', 'TypeScript', 'Spots students who are starting to struggle. Agents gather evidence, score risk, investigate with tools and draft a support plan. A mentor reviews every draft before it reaches a student or family.'],
+  ['Artifact_11_A_div_Student-Success-Early-Warning-System', 'Student Success & Early Warning System', 'A Div', 'Python', 'Built step by step with LangChain and LangGraph, from a single attendance-lookup agent to a governed, self-healing multi-agent system with typed Pydantic contracts.'],
+  ['Curriculum-Intelligence-System', 'Curriculum Intelligence System', 'Team 9 · B Div', 'Python', 'Curriculum analysis as a LangGraph clarify, plan and revise loop. Figures such as credit totals, staleness and skill coverage are computed by typed tools, not guessed by the model.'],
+  ['team-A3-curriculum-intelligence-system', 'Curriculum Intelligence System', 'Team 3 · A Div', 'Java', ''],
+  ['AGENTIC-AI', 'CourseAgentAI', 'Team 7 · A Div', 'Jupyter Notebook', 'A course operations platform: a document-indexed knowledge catalog with source-cited retrieval, GitHub submission validation, faculty review with rubric scoring, role boundaries and project milestone tracking.'],
+  ['Course-Project-Notes-Assignment-Organizer', 'Course Project, Notes and Assignment Organizer', 'Team 4 · B Div', 'Python', 'A central academic platform for course management, learning materials, assignments, submissions, grading and progress monitoring, with separate roles for students, faculty and the HoD.'],
+  ['course-project-notes-assignment-organizer-agentic-ai', 'apniLeap AURA: Notes & Assignment Organizer', 'Team 14 · B Div', 'Python', 'Seven specialised agents orchestrated with LangGraph and MCP streamline projects, notes and assignments, with governance and anti-plagiarism checks.'],
+  ['email-organizer-agent-a13', 'Email Organizer Agent', 'Team 13 · A Div', 'Python', 'A multi-agent assistant that triages the inbox, extracts priority actions, schedules meetings through Google Calendar and drafts replies, all under human-in-the-loop control.'],
+  ['Email-Organizer-Agent', 'Email Organizer Agent', 'B Div', 'Python', 'A mock-mode agentic workflow that triages faculty email and prepares the results for human review.'],
+  ['ARTIFACT-4-Adiv-MeetingOrganizer', 'AI Meeting Organizer Agent', 'A Div', 'Python', 'Plans meetings end to end: availability checks, agenda, faculty approval, calendar scheduling, email, minutes, action items and resource booking. Built on FastAPI, Streamlit, LangGraph and the Google Calendar and Gmail APIs.'],
+  ['Artifact_4_B_Div_Meeting_Organizer_Agent', 'AI Meeting Organizer Agent', 'Team 8 · B Div', 'Python', '']
+];
+const GENAI = [
+  ['Team-A1', 'LawRAG: Hierarchy-Aware Legal RAG for Indian Courts', 'Team A1', 'Python', 'A retrieval-augmented generation system for Indian legal research. It ranks retrieved judgments by court hierarchy, answers with verifiable citations and checks the cases it cites.'],
+  ['Team-A2', 'VLA Bot', 'Team A2', 'Python', 'A vision-language-action controller for a robot with a three-camera view. A fast YOLO mode handles real-time detection and obstacle avoidance; a slower vision-language model handles spatial reasoning. It takes natural-language commands and stops for people.']
+].concat('A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 B1 B2 B3 B4 B5 B6 B7 B8 B9 B10 B11 B12 B13 B14 B15 B16'.split(' ').map(t => ['Team-' + t, 'Team ' + t, '', '', '']));
+const COURSES = [
+  { name: 'Generative AI', org: 'Gen-AI-Course-Project-26', items: GENAI,
+    note: 'Generative AI course projects, one repository per team across divisions A and B.' },
+  { name: 'Agentic AI', org: 'VII-Sem-Agentic-AI-2026', items: PROJECTS,
+    note: 'Agentic AI (26ECAC401), VII semester. Most projects follow one pattern: agents gather, draft and flag, and a named person approves before anything is released.' }
+];
+function mk(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+function link(n, href) { n.href = href; n.target = '_blank'; n.rel = 'noopener'; return n; }
+const plist = document.getElementById('projects');
+const pin = document.getElementById('pfilter');
+let course = COURSES[0];
+function showCourse(c) {
+  course = c;
+  for (const b of document.getElementById('ctabs').children) b.setAttribute('aria-selected', b.textContent === c.name);
+  const base = 'https://github.com/' + c.org;
+  const note = document.getElementById('cnote');
+  note.replaceChildren(c.note + ' Organization: ', link(mk('a', '', c.org), base), '.');
+  plist.replaceChildren(); document.getElementById('priv').replaceChildren();
+  for (const [repo, title, team, lang, desc] of c.items) {
+    if (!desc) { document.getElementById('priv').append(link(mk('a', '', title === team || !team ? title : title + ' · ' + team), base + '/' + repo)); continue; }
+    const a = link(mk('a', 'proj'), base + '/' + repo);
+    a.dataset.q = (repo + ' ' + title + ' ' + team + ' ' + lang + ' ' + desc).toLowerCase();
+    a.append(mk('div', 'top', [team, lang].filter(Boolean).join(' · ')), mk('h3', '', title), mk('p', '', desc), mk('span', 'go', repo + ' ↗'));
+    plist.append(a);
+  }
+  document.getElementById('privbox').hidden = !document.getElementById('priv').children.length;
+  pin.value = ''; pfilter();
+}
+function pfilter() {
+  const q = pin.value.trim().toLowerCase();
+  let n = 0;
+  for (const a of plist.children) { const ok = a.dataset.q.includes(q); a.hidden = !ok; if (ok) n++; }
+  const priv = document.getElementById('priv').children.length;
+  document.getElementById('pcount').textContent = n + ' of ' + plist.children.length + ' public projects' + (priv ? ' · ' + priv + ' private' : '');
+}
+for (const c of COURSES) {
+  const b = mk('button', '', c.name); b.type = 'button'; b.setAttribute('role', 'tab');
+  b.addEventListener('click', () => showCourse(c));
+  document.getElementById('ctabs').append(b);
+}
+pin.addEventListener('input', pfilter);
+showCourse(COURSES[0]);
 
 // Citation
 const BIB = [
