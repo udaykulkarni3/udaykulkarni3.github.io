@@ -148,6 +148,16 @@
   #pubmore { margin-top: 16px; }
   #pubmore[hidden] { display: none; }
 
+  .inv { min-width: 980px; font-size: 14px; }
+  .inv th, .inv td { text-align: left; padding: 12px 14px; vertical-align: top; }
+  .inv th:nth-child(2), .inv td:nth-child(2) { text-align: right; }
+  .inv td:first-child { font-weight: 600; white-space: nowrap; }
+  .inv tr.grp td { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: var(--bg2); }
+  #ccf .tablewrap { margin-top: 44px; }
+  .facility { margin-top: 32px; }
+  .facility h3 { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .facility .chips { margin-top: 14px; }
+
   .contact { text-align: left; border-bottom: 0; }
   .contact h2 { max-width: 16ch; }
   .who { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; margin-top: 28px; }
@@ -175,6 +185,7 @@
     <li><a href="#research">Research</a></li>
     <li><a href="#courses">Courses</a></li>
     <li><a href="#publications">Publications</a></li>
+    <li><a href="#ccf">CCF</a></li>
     <li class="opt"><a href="#results">Results</a></li>
     <li class="opt"><a href="#code">Code</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -280,6 +291,33 @@
     <div class="count" id="pubcount" aria-live="polite"></div>
     <ol class="publist" id="publist"></ol>
     <button class="btn" id="pubmore" type="button">Show all</button>
+  </section>
+
+  <section id="ccf">
+    <div class="eyebrow reveal">Central Computing Facility</div>
+    <h2 class="reveal">The university's shared AI compute.</h2>
+    <p class="lede reveal">I coordinate the Central Computing Facility (CCF) at KLE Technological University. I maintain the infrastructure listed here and handle workstation allocation and access for faculty and student research groups. Inventory as on 2 December 2026.</p>
+    <div class="kpis reveal">
+      <div class="kpi"><b>2</b><span>NVIDIA DGX systems</span><small>8× H100 and 8× V100</small></div>
+      <div class="kpi"><b>75</b><span>GPUs</span><small>44 of them RTX 6000 Ada</small></div>
+      <div class="kpi"><b>26</b><span>GPU workstations</span><small>up to 3 GPUs each</small></div>
+      <div class="kpi"><b>12</b><span>Rack servers</span><small>plus a NAS for storage</small></div>
+    </div>
+    <div class="areas">
+      <article class="area reveal"><h3>Infrastructure upkeep</h3><p>Keeping the DGX systems, workstations, servers, storage, power and cooling running and up to date.</p></article>
+      <article class="area reveal"><h3>Workstation allocation</h3><p>Assigning machines and GPU time to faculty, research scholars and student project teams, and tracking who is using what.</p></article>
+      <article class="area reveal"><h3>Access and environments</h3><p>Access policy, job scheduling and environment setup for training and fine-tuning large models, with support for the groups using them.</p></article>
+    </div>
+    <div class="tablewrap reveal">
+      <table class="inv">
+        <thead><tr><th>System</th><th>Qty</th><th>Graphics</th><th>Memory</th><th>Processor</th><th>Storage</th><th>OS</th></tr></thead>
+        <tbody id="ccfrows"></tbody>
+      </table>
+    </div>
+    <div class="facility">
+      <h3>Facility</h3>
+      <div class="chips"><span>2 Rittal smart racks</span><span>Eaton 93PR 75 kVA online UPS</span><span>Blue Star 11 TR centralized AC</span><span>Kirloskar 200 kVA automatic (AMF) generator</span></div>
+    </div>
   </section>
 
   <section id="results">
@@ -517,6 +555,38 @@ for (const k of Object.keys(KINDS)) {
 pubin.addEventListener('input', showPubs);
 pubmore.addEventListener('click', () => { pubAll = true; showPubs(); });
 showPubs();
+
+// Central Computing Facility inventory: [system, qty, graphics, memory, processor, storage, OS]; a string starts a group.
+const CCF = [
+  'GPU systems and workstations',
+  ['NVIDIA DGX H100', 1, '8× NVIDIA H100, 80 GB each', '2 TB DDR5', 'Dual Intel Xeon 8480C, 112 cores', '2× 1.92 TB NVMe + 8× 3.84 TB U.2 NVMe', 'NVIDIA Ubuntu'],
+  ['NVIDIA DGX V100', 1, '8× NVIDIA Tesla V100, 16 GB each', '512 GB DDR4', 'Dual 20-core Intel Xeon E5-2698 v4', '480 GB SSD + 4× 1.92 TB SAS SSD', 'Ubuntu 24.04'],
+  ['HP Z8 G5', 4, '3× NVIDIA RTX 6000 Ada, 48 GB each', '1 TB DDR5', 'Intel Xeon W7-3565X, 32 cores', '1 TB SSD + 4× 8 TB SATA', 'Ubuntu 24.04'],
+  ['HP Z8 G5', 10, '3× NVIDIA RTX 6000 Ada, 48 GB each', '256 GB DDR5', 'Intel Xeon W7-3565X, 32 cores', '1 TB SSD + 4× 8 TB SATA', 'Ubuntu 24.04'],
+  ['AUK ZEUS X86', 1, '2× NVIDIA RTX 6000 Ada, 48 GB each', '256 GB DDR5', 'Intel Xeon Gold 6530, 32 cores', '1 TB SSD + 4× 8 TB SATA', 'Ubuntu 24.04'],
+  ['Supermicro SYS-7049GP-TRT', 1, '3× NVIDIA GeForce RTX 3090, 24 GB each', '128 GB DDR4', 'Intel Xeon Gold 6226R', '1 TB NVMe + 12 TB SATA', 'Ubuntu 24.04'],
+  ['Supermicro SYS-7049GP-TRT', 2, '1× NVIDIA GeForce RTX 3090, 24 GB', '128 GB DDR4', 'Intel Xeon Gold 6226R', '1 TB NVMe + 12 TB SATA', 'Ubuntu 24.04'],
+  ['Dell Precision 7920', 2, '2× NVIDIA RTX A6000', '256 GB DDR4', 'Dual Intel Xeon Gold 5220R', '2× 1 TB NVMe', 'Windows 10'],
+  ['Dell Precision 7865', 2, 'NVIDIA RTX A5500', '256 GB DDR4', 'Intel Xeon Gold 5220R', '2× 1 TB NVMe', 'Ubuntu 24.04'],
+  ['HP Z6 G4', 1, '1× NVIDIA Quadro P5000, 16 GB', '376 GB DDR4', 'Intel Xeon Silver 4214Y', '500 GB + 5 TB SATA', 'Ubuntu 24.04'],
+  ['HP Z8 G4', 1, '1× NVIDIA Quadro P4000, 8 GB', '512 GB DDR4', 'Intel Xeon Silver 4110', '500 GB + 5 TB SATA', 'Ubuntu 24.04'],
+  ['HP Z440', 2, '1× NVIDIA Quadro M2000, 4 GB', '128 GB DDR4', 'Intel Xeon E5-1620 v4', '500 GB + 4 TB SATA', 'Ubuntu 24.04'],
+  ['PowerX Desktop', 1, '2 GB graphics card', '32 GB DDR4', 'Intel Core i7-14700F', '1 TB SSD', 'Windows 11'],
+  'Servers and storage',
+  ['HPE DL380', 2, '', '128 GB DDR4', 'Dual Intel Xeon Silver 4210R', '3× 1.2 TB SAS, RAID 5', 'Ubuntu 24.04'],
+  ['HPE ProLiant DL380', 1, '', '256 GB DDR5', 'Dual Intel Xeon Silver 4410Y', '1 TB NVMe + 8 TB SATA', 'Ubuntu 24.04'],
+  ['Dell PowerEdge R760xs', 2, '', '128 GB DDR5', 'Intel Xeon Gold 6426Y, 16 cores', '4× 2 TB SAS', 'Windows 10'],
+  ['Dell PowerEdge R440', 4, '', '128 GB DDR4', 'Dual Intel Xeon Gold 6130', '4× 2 TB SAS', 'Windows 10'],
+  ['Dell PowerEdge R430', 2, '', '64 GB DDR4', 'Intel Xeon E5-2600', '2 TB SAS', 'Windows 10'],
+  ['HP ProLiant DL160', 1, '', '64 GB DDR4', 'Intel Xeon', '2 TB SAS', 'Windows 10'],
+  ['QNAP NAS, 6-bay tower', 1, '', '8 GB', 'Intel N5095 quad-core', '2× 10 TB', '']
+];
+document.getElementById('ccfrows').replaceChildren(...CCF.map(r => {
+  const tr = mk('tr');
+  if (typeof r === 'string') { tr.className = 'grp'; const td = mk('td', '', r); td.colSpan = 7; tr.append(td); }
+  else tr.append(...r.map(v => mk('td', '', v === '' ? '–' : String(v))));
+  return tr;
+}));
 
 // Citation
 const BIB = [
