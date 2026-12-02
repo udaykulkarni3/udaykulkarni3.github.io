@@ -127,6 +127,13 @@
 
   .contact { text-align: left; border-bottom: 0; }
   .contact h2 { max-width: 16ch; }
+  .who { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; margin-top: 28px; }
+  .who:not(:has(img)) { grid-template-columns: 1fr; }
+  .who img { width: 220px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); }
+  .who h2 { margin-top: 0; max-width: none; }
+  .who .role { margin: 14px 0 0; font-size: 18px; }
+  .who address { font-style: normal; color: var(--muted); margin-top: 10px; max-width: 46ch; }
+  @media (max-width: 700px) { .who { grid-template-columns: 1fr; gap: 24px; } .who img { width: 160px; } }
   footer { padding: 28px var(--edge); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
 
   @media (max-width: 900px) {
@@ -274,17 +281,25 @@ model_4bit = quantize_model(model, bit_width=4,
 
   <section id="contact" class="contact">
     <div class="eyebrow reveal">Contact</div>
-    <h2 class="reveal">Working on efficient models? Write to me.</h2>
-    <div class="cta reveal">
-      <a class="btn primary" href="mailto:uday_kulkarni@kletech.ac.in">uday_kulkarni@kletech.ac.in</a>
-      <a class="btn" href="https://github.com/udaykulkarni3" target="_blank" rel="noopener">github.com/udaykulkarni3</a>
-      <button class="btn" id="cite" type="button">Copy citation</button>
+    <div class="who reveal">
+      <img src="uday.jpg" alt="Dr. Uday Kulkarni" width="220" height="275" onerror="this.remove()">
+      <div>
+        <h2>Dr. Uday Kulkarni</h2>
+        <p class="role">Associate Professor, School of Computer Science &amp; Engineering<br>Research Faculty, Edge AI group, CAIR Lab</p>
+        <address>KLE Technological University, Vidyanagar, Hubballi 580031, Karnataka, India</address>
+        <div class="cta">
+          <a class="btn primary" href="mailto:uday_kulkarni@kletech.ac.in">uday_kulkarni@kletech.ac.in</a>
+          <a class="btn" href="tel:+919742281504">+91 97422 81504</a>
+          <a class="btn" href="https://github.com/udaykulkarni3" target="_blank" rel="noopener">GitHub</a>
+          <button class="btn" id="cite" type="button">Copy citation</button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <span>Uday Kulkarni · KLE Technological University</span>
+  <span>Dr. Uday Kulkarni · KLE Technological University</span>
   <span class="mono">Hubballi, Karnataka, India</span>
 </footer>
 
