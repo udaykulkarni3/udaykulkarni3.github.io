@@ -43,6 +43,20 @@
   .hero h1 { font-size: clamp(44px, 7vw, 96px); font-weight: 700; margin-top: 18px; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero p { color: var(--muted); max-width: 52ch; font-size: 19px; margin: 24px 0 0; }
+  .hero .tag { font: 600 clamp(22px, 2.6vw, 32px)/1.2 var(--display); color: var(--ink); margin-top: 16px; }
+  .tag em { font-style: normal; color: var(--accent); }
+  .facts { display: flex; gap: 32px; flex-wrap: wrap; margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  .facts dt { font: 700 28px/1 var(--display); }
+  .facts dd { margin: 6px 0 0; font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .qphoto { margin: 0; min-width: 0; }
+  .qframe { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); }
+  .qframe img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); transform-origin: 50% 38%; }
+  .qphoto figcaption { display: grid; gap: 10px; margin-top: 16px; }
+  .qphoto small { color: var(--muted); font-size: 13.5px; }
+  .qbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .qbtns button { font: 12px var(--mono); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
+  .qbtns button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #06231a; }
+  @media (max-width: 900px) { .qphoto { max-width: 380px; } }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
     border: 1px solid var(--line); text-decoration: none; font-weight: 500; font-size: 15px; cursor: pointer;
@@ -193,28 +207,36 @@
 </nav>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero" id="about">
     <div>
-      <div class="eyebrow hero-in">KLE Technological University · Hubballi, India</div>
-      <h1 class="hero-in">Smaller models,<br><em>same answers.</em></h1>
-      <p class="hero-in">I'm Uday Kulkarni. I work on making large multimodal models cheap enough to deploy, by pairing low-rank adaptation with post-training quantization.</p>
+      <div class="eyebrow hero-in">Associate Professor · KLE Technological University</div>
+      <h1 class="hero-in">Dr. Uday<br>Kulkarni</h1>
+      <p class="tag hero-in">Smaller models, <em>same answers.</em></p>
+      <p class="hero-in">I am an AI researcher who makes large models smaller, faster and deployable, through quantization, pruning, distillation and compression of deep networks, LLMs and SLMs, from edge devices to multi-GPU clusters. I bring 13+ years of academic research and teaching and 5+ years in industry at HCLTech, Wipro and Patni, plus a Ph.D. internship at Samsung R&amp;D Institute India. Today I teach Generative and Agentic AI, lead industry projects with Samsung, NVIDIA, Dana, Dvara and Magna, and run the university's Central Computing Facility.</p>
       <div class="cta hero-in">
         <a class="btn primary" href="#research">See the research
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn" href="https://github.com/udaykulkarni3" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#publications">Publications</a>
+        <a class="btn" href="#contact">Contact</a>
       </div>
+      <dl class="facts hero-in">
+        <div><dt>13+ yrs</dt><dd>Academic research</dd></div>
+        <div><dt>995</dt><dd>Citations</dd></div>
+        <div><dt>18</dt><dd>h-index</dd></div>
+        <div><dt>75</dt><dd>GPUs managed</dd></div>
+      </dl>
     </div>
-
-    <aside class="scope hero-in" aria-label="Headline result">
-      <h3>Compress to Adapt · model size</h3>
-      <div class="big"><b>3.8×</b><span>smaller at 8-bit, with accuracy above baseline</span></div>
-      <div class="rows">
-        <div class="row"><span class="lab">Baseline</span><div class="track"><div class="bar b0" style="width:95.5%"></div></div><span class="val">420 MB</span></div>
-        <div class="row"><span class="lab">LoRA</span><div class="track"><div class="bar b1" style="width:100%"></div></div><span class="val">440 MB</span></div>
-        <div class="row"><span class="lab">LoRA + 8-bit</span><div class="track"><div class="bar b2" style="width:25%"></div></div><span class="val">110 MB</span></div>
-        <div class="row"><span class="lab">LoRA + 4-bit</span><div class="track"><div class="bar b3" style="width:14.8%"></div></div><span class="val">65 MB</span></div>
-      </div>
-    </aside>
+    <figure class="qphoto hero-in">
+      <div class="qframe"><img id="qimg" src="WhatsApp%20Image%202024-07-30%20at%2007.59.05.jpeg" alt="Dr. Uday Kulkarni" width="1039" height="1280"></div>
+      <figcaption>
+        <span class="mono" id="qlabel">8 bits per channel</span>
+        <div class="qbtns" id="qbtns" role="group" aria-label="Quantize this photo">
+          <button type="button" data-b="1">1-bit</button><button type="button" data-b="2">2-bit</button><button type="button" data-b="4">4-bit</button><button type="button" data-b="8">8-bit</button>
+        </div>
+        <small>I quantize neural networks for a living. Try it on my photo.</small>
+      </figcaption>
+    </figure>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="quant" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="discrete" tableValues="0 1"/><feFuncG type="discrete" tableValues="0 1"/><feFuncB type="discrete" tableValues="0 1"/></feComponentTransfer></filter></svg>
   </section>
 
   <section id="research">
@@ -607,11 +629,25 @@ citeBtn.addEventListener('click', async () => {
 
 // Motion: page is fully visible without GSAP or with reduced motion
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Hero photo: reduce it to n bits per colour channel, the same operation applied to model weights
+const qimg = document.getElementById('qimg');
+function quantize(bits) {
+  if (bits >= 8) qimg.style.filter = '';
+  else {
+    const n = 2 ** bits, table = Array.from({ length: n }, (_, i) => (i / (n - 1)).toFixed(4)).join(' ');
+    document.querySelectorAll('#quant feFuncR, #quant feFuncG, #quant feFuncB').forEach(f => f.setAttribute('tableValues', table));
+    qimg.style.filter = 'url(#quant)';
+  }
+  document.getElementById('qlabel').textContent = bits + (bits === 1 ? ' bit' : ' bits') + ' per channel · ' + (2 ** (bits * 3)).toLocaleString('en') + ' colours';
+  for (const b of document.getElementById('qbtns').children) b.setAttribute('aria-pressed', +b.dataset.b === bits);
+}
+for (const b of document.getElementById('qbtns').children) b.addEventListener('click', () => quantize(+b.dataset.b));
+if (calm) quantize(8); else [1, 2, 4, 8].forEach((bits, i) => setTimeout(() => quantize(bits), 400 + i * 550));
 if (window.gsap && window.ScrollTrigger && !calm) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.timeline({ defaults: { ease: 'power3.out', duration: .9 } })
-    .from('.hero-in', { y: 28, autoAlpha: 0, stagger: .09 })
-    .from('.scope .bar', { scaleX: 0, duration: 1.1, stagger: .08, ease: 'power2.out' }, '-=0.5');
+    .from('.hero-in', { y: 28, autoAlpha: 0, stagger: .09 });
   gsap.utils.toArray('.reveal').forEach(el => {
     gsap.from(el, { y: 24, autoAlpha: 0, duration: .7, ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
