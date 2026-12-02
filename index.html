@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uday Kulkarni · Efficient multimodal models</title>
+<meta name="description" content="Uday Kulkarni, KLE Technological University. Research on LoRA and quantization for scalable Large Concept Models on multimodal data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c11; --bg2: #10131a; --panel: #151923; --line: #252a37;
+    --ink: #eceef4; --muted: #9aa1b2; --accent: #7cf2c2; --accent2: #ffb86b; --base: #5b6477;
+    --display: "Sora", system-ui, sans-serif;
+    --body: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --edge: clamp(20px, 6vw, 96px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; }
+  .eyebrow { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 10; height: 60px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 var(--edge);
+    background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  nav .brand { font: 600 16px var(--display); text-decoration: none; }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color .2s; }
+  nav ul a:hover { color: var(--ink); }
+  @media (max-width: 640px) { nav ul { gap: 16px; } nav ul li.opt { display: none; } }
+
+  section { padding: 96px var(--edge); border-bottom: 1px solid var(--line); }
+  h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.08; letter-spacing: -.02em; }
+  h2 { font-size: clamp(30px, 4.2vw, 52px); max-width: 18ch; margin-top: 14px; }
+  .lede { color: var(--muted); max-width: 62ch; margin: 20px 0 0; }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding-top: 120px; }
+  .hero h1 { font-size: clamp(44px, 7vw, 96px); font-weight: 700; margin-top: 18px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--muted); max-width: 52ch; font-size: 19px; margin: 24px 0 0; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+    border: 1px solid var(--line); text-decoration: none; font-weight: 500; font-size: 15px; cursor: pointer;
+    background: none; color: var(--ink); font-family: var(--body); transition: transform .2s, border-color .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--muted); }
+  .btn.primary { background: var(--accent); color: #06231a; border-color: var(--accent); font-weight: 600; }
+  .btn svg { width: 16px; height: 16px; }
+
+  .scope { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .scope h3 { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .big { display: flex; align-items: baseline; gap: 12px; margin: 16px 0 6px; }
+  .big b { font: 700 clamp(48px, 6vw, 76px)/1 var(--display); color: var(--accent); letter-spacing: -.03em; }
+  .big span { color: var(--muted); }
+  .rows { margin-top: 22px; display: grid; gap: 14px; }
+  .row { display: grid; grid-template-columns: 118px 1fr 62px; gap: 12px; align-items: center; font: 13px var(--mono); }
+  .row .lab { color: var(--muted); }
+  .row .val { text-align: right; }
+  .track { height: 10px; background: var(--bg2); border-radius: 99px; overflow: hidden; }
+  .bar { height: 100%; border-radius: 99px; transform-origin: left center; }
+  .b0 { background: var(--base); } .b1 { background: #8fa3c7; } .b2 { background: var(--accent); } .b3 { background: var(--accent2); }
+
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 52px; }
+  .phase, .two > *, .hero > *, .metric { min-width: 0; }
+  .phase { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; transition: transform .25s, border-color .25s; }
+  .phase:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .phase .n { font: 500 12px var(--mono); color: var(--accent); letter-spacing: .12em; }
+  .phase h3 { font-size: 22px; margin: 14px 0 10px; }
+  .phase p { color: var(--muted); margin: 0; font-size: 15.5px; }
+  .phase code, .chips span { font: 12.5px var(--mono); }
+  .phase .eq { display: block; margin-top: 16px; padding: 10px 12px; background: var(--bg2); border-radius: 8px; color: var(--ink); overflow-x: auto; white-space: nowrap; }
+
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 52px; }
+  .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .metric h3 { font-size: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .metric h3 small { font: 400 12px var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .tablewrap { margin-top: 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+  th, td { padding: 14px 18px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font: 500 12px var(--mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; background: var(--bg2); }
+  tbody tr:last-child td { border-bottom: 0; }
+  .src { color: var(--muted); font-size: 13px; margin-top: 12px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .chips span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; color: var(--muted); }
+  pre { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+    font: 13px/1.65 var(--mono); overflow-x: auto; color: #cfd5e3; }
+  .repos { display: grid; gap: 12px; margin-top: 28px; }
+  .repo { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px 20px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; }
+  a.repo:hover { border-color: var(--accent); }
+  .repo b { font-family: var(--display); font-weight: 600; }
+  .repo p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+  .pill { font: 11px var(--mono); border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; color: var(--muted); white-space: nowrap; }
+
+  .contact { text-align: left; border-bottom: 0; }
+  .contact h2 { max-width: 16ch; }
+  footer { padding: 28px var(--edge); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 900px) {
+    .hero, .two { grid-template-columns: 1fr; }
+    .phases, .metrics { grid-template-columns: 1fr; }
+    section { padding: 72px var(--edge); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .phase { transition: none; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <a class="brand" href="#top">Uday Kulkarni</a>
+  <ul>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#results">Results</a></li>
+    <li class="opt"><a href="#code">Code</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <div class="eyebrow hero-in">KLE Technological University · Hubballi, India</div>
+      <h1 class="hero-in">Smaller models,<br><em>same answers.</em></h1>
+      <p class="hero-in">I'm Uday Kulkarni. I work on making large multimodal models cheap enough to deploy, by pairing low-rank adaptation with post-training quantization.</p>
+      <div class="cta hero-in">
+        <a class="btn primary" href="#research">See the research
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="https://github.com/udaykulkarni3" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <aside class="scope hero-in" aria-label="Headline result">
+      <h3>Compress to Adapt · model size</h3>
+      <div class="big"><b>3.8×</b><span>smaller at 8-bit, with accuracy above baseline</span></div>
+      <div class="rows">
+        <div class="row"><span class="lab">Baseline</span><div class="track"><div class="bar b0" style="width:95.5%"></div></div><span class="val">420 MB</span></div>
+        <div class="row"><span class="lab">LoRA</span><div class="track"><div class="bar b1" style="width:100%"></div></div><span class="val">440 MB</span></div>
+        <div class="row"><span class="lab">LoRA + 8-bit</span><div class="track"><div class="bar b2" style="width:25%"></div></div><span class="val">110 MB</span></div>
+        <div class="row"><span class="lab">LoRA + 4-bit</span><div class="track"><div class="bar b3" style="width:14.8%"></div></div><span class="val">65 MB</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="research">
+    <div class="eyebrow reveal">Research</div>
+    <h2 class="reveal">Compress to Adapt</h2>
+    <p class="lede reveal">LoRA and quantization-based optimization for scalable Large Concept Models on multimodal data. With Sunil V. Gurlahosur and Meena S.M. A three-phase pipeline that takes a text-and-audio model from pretraining to a deployable 4-bit build.</p>
+
+    <div class="phases">
+      <article class="phase reveal">
+        <div class="n">PHASE 01</div>
+        <h3>Multimodal pretraining</h3>
+        <p>A T5 text encoder and a Wav2Vec 2.0 audio encoder, joined by cross-attention fusion and aligned with a contrastive InfoNCE loss plus masked language and masked audio modelling.</p>
+        <code class="eq">L = λ₁·L_contrastive + λ₂·L_MLM + λ₃·L_MAM</code>
+      </article>
+      <article class="phase reveal">
+        <div class="n">PHASE 02</div>
+        <h3>LoRA adaptation</h3>
+        <p>Trainable low-rank matrices are injected into the query and value projections of self-attention and the query projection of cross-attention. Only about 1.2% of parameters are trained.</p>
+        <code class="eq">Ŵ = W + BA,  A ∈ ℝ^(r×d), B ∈ ℝ^(d×r)</code>
+      </article>
+      <article class="phase reveal">
+        <div class="n">PHASE 03</div>
+        <h3>Post-training quantization</h3>
+        <p>Weights are converted to 8-bit or 4-bit integers with per-channel or per-tensor scaling. No retraining is needed after the LoRA step.</p>
+        <code class="eq">scaleᵢ = (max Wᵢ − min Wᵢ) / (2ᵇ − 1)</code>
+      </article>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="eyebrow reveal">Results</div>
+    <h2 class="reveal">A quarter of the size, 24% faster.</h2>
+    <p class="lede reveal">The 8-bit build keeps accuracy above the baseline while cutting memory from 3.2 GB to 1.2 GB. The 4-bit build goes to 65 MB for a 0.9-point accuracy cost.</p>
+
+    <div class="metrics" id="metrics"></div>
+
+    <div class="tablewrap reveal">
+      <table>
+        <thead><tr><th>Model</th><th>Accuracy (%)</th><th>Size (MB)</th><th>Latency (ms)</th><th>Memory (GB)</th></tr></thead>
+        <tbody>
+          <tr><td>Baseline LCM</td><td>91.2</td><td>420</td><td>55</td><td>3.2</td></tr>
+          <tr><td>LoRA adapted</td><td>92.7</td><td>440</td><td>58</td><td>3.4</td></tr>
+          <tr><td>LoRA + PTQ (8-bit)</td><td>91.9</td><td>110</td><td>42</td><td>1.2</td></tr>
+          <tr><td>LoRA + PTQ (4-bit)</td><td>90.3</td><td>65</td><td>35</td><td>0.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Figures from Table 2 of the paper. Trained on LibriSpeech; the paper's runs used an NVIDIA DGX H100.</p>
+  </section>
+
+  <section id="code">
+    <div class="two">
+      <div>
+        <div class="eyebrow reveal">Code</div>
+        <h2 class="reveal">Built to be re-run.</h2>
+        <p class="lede reveal">The implementation covers all three phases end to end, with one config file for every hyperparameter and scripts to reproduce the paper's tables.</p>
+        <div class="chips reveal">
+          <span>Python</span><span>PyTorch</span><span>T5</span><span>Wav2Vec 2.0</span><span>LoRA</span>
+          <span>Post-training quantization</span><span>InfoNCE</span><span>LibriSpeech</span>
+        </div>
+        <div class="repos">
+          <div class="repo reveal"><div><b>Compress-to-Adapt</b><p>Pretraining, LoRA fine-tuning, quantization and evaluation scripts. MIT licensed.</p></div><span class="pill">private</span></div>
+          <a class="repo reveal" href="https://github.com/udaykulkarni3/udaykulkarni3.github.io" target="_blank" rel="noopener"><div><b>udaykulkarni3.github.io</b><p>The source for this site.</p></div><span class="pill">public</span></a>
+        </div>
+      </div>
+      <div class="reveal">
+        <pre aria-label="Example usage"><code>from src.models import LargeConceptModel
+from src.lora import inject_lora
+from src.quantization import quantize_model
+
+model = LargeConceptModel()
+
+# Phase 2: low-rank adapters
+model = inject_lora(model, rank=8, alpha=16.0)
+
+# Phase 3: post-training quantization
+model_8bit = quantize_model(model, bit_width=8,
+                            per_channel=True)
+model_4bit = quantize_model(model, bit_width=4,
+                            per_channel=True)</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="eyebrow reveal">Contact</div>
+    <h2 class="reveal">Working on efficient models? Write to me.</h2>
+    <div class="cta reveal">
+      <a class="btn primary" href="mailto:uday_kulkarni@kletech.ac.in">uday_kulkarni@kletech.ac.in</a>
+      <a class="btn" href="https://github.com/udaykulkarni3" target="_blank" rel="noopener">github.com/udaykulkarni3</a>
+      <button class="btn" id="cite" type="button">Copy citation</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Uday Kulkarni · KLE Technological University</span>
+  <span class="mono">Hubballi, Karnataka, India</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Results: small multiples, one per metric (data: paper Table 2)
+const MODELS = ['Baseline', 'LoRA', 'LoRA + 8-bit', 'LoRA + 4-bit'];
+const METRICS = [
+  { name: 'Accuracy', unit: '%', note: 'higher is better', v: [91.2, 92.7, 91.9, 90.3], min: 88, max: 93 },
+  { name: 'Model size', unit: ' MB', note: 'lower is better', v: [420, 440, 110, 65], min: 0, max: 440 },
+  { name: 'Latency', unit: ' ms', note: 'lower is better', v: [55, 58, 42, 35], min: 0, max: 58 },
+  { name: 'Memory', unit: ' GB', note: 'lower is better', v: [3.2, 3.4, 1.2, 0.9], min: 0, max: 3.4 }
+];
+const host = document.getElementById('metrics');
+for (const m of METRICS) {
+  const card = document.createElement('div');
+  card.className = 'metric reveal';
+  const h = document.createElement('h3');
+  h.textContent = m.name;
+  const s = document.createElement('small');
+  s.textContent = m.note + (m.min ? ' · axis starts at ' + m.min + m.unit.trim() : '');
+  h.append(s);
+  const rows = document.createElement('div');
+  rows.className = 'rows';
+  m.v.forEach((val, i) => {
+    const row = document.createElement('div'); row.className = 'row';
+    const lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = MODELS[i];
+    const track = document.createElement('div'); track.className = 'track';
+    const bar = document.createElement('div'); bar.className = 'bar b' + i;
+    bar.style.width = ((val - m.min) / (m.max - m.min) * 100).toFixed(1) + '%';
+    track.append(bar);
+    const v = document.createElement('span'); v.className = 'val'; v.textContent = val + m.unit;
+    row.append(lab, track, v); rows.append(row);
+  });
+  card.append(h, rows); host.append(card);
+}
+
+// Citation
+const BIB = [
+  '@article{kulkarni2025compress,',
+  '  title   = {Compress to Adapt: LoRA and Quantization-Based Optimization for Scalable Large Concept Models for Multi Modal Data},',
+  '  author  = {Kulkarni, Uday and Gurlahosur, Sunil V. and S.M, Meena},',
+  '  journal = {arXiv preprint},',
+  '  year    = {2025},',
+  '  note    = {KLE Technological University, Hubbali, Karnataka, India}',
+  '}'
+].join('\n');
+const citeBtn = document.getElementById('cite');
+citeBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(BIB); citeBtn.textContent = 'Citation copied'; }
+  catch (e) { citeBtn.textContent = 'Copy failed'; }
+  setTimeout(() => { citeBtn.textContent = 'Copy citation'; }, 2000);
+});
+
+// Motion: page is fully visible without GSAP or with reduced motion
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (window.gsap && window.ScrollTrigger && !calm) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.timeline({ defaults: { ease: 'power3.out', duration: .9 } })
+    .from('.hero-in', { y: 28, autoAlpha: 0, stagger: .09 })
+    .from('.scope .bar', { scaleX: 0, duration: 1.1, stagger: .08, ease: 'power2.out' }, '-=0.5');
+  gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.from(el, { y: 24, autoAlpha: 0, duration: .7, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  });
+  gsap.utils.toArray('.metric').forEach(card => {
+    gsap.from(card.querySelectorAll('.bar'), { scaleX: 0, duration: 1, stagger: .07, ease: 'power2.out',
+      scrollTrigger: { trigger: card, start: 'top 82%', once: true } });
+  });
+}
+</script>
+</body>
+</html>
