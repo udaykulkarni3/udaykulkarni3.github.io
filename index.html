@@ -29,7 +29,9 @@
     justify-content: space-between; padding: 0 var(--edge);
     background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   nav .brand { font: 600 16px var(--display); text-decoration: none; }
-  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  nav ul::-webkit-scrollbar { display: none; }
+  nav ul li { flex: none; }
   nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color .2s; }
   nav ul a:hover { color: var(--ink); }
   @media (max-width: 640px) { nav .brand { display: none; } nav ul { gap: 16px; } nav ul li.opt { display: none; } }
@@ -172,6 +174,20 @@
   .facility h3 { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .facility .chips { margin-top: 14px; }
 
+  .area .with { display: block; margin-top: 12px; font: 12.5px var(--mono); color: var(--accent); }
+  .note { color: var(--muted); max-width: 70ch; margin: 28px 0 0; }
+  .tl { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; }
+  .tl > div { min-width: 0; }
+  .tl h3 { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+  .job { position: relative; padding: 0 0 30px 24px; border-left: 2px solid var(--line); }
+  .job:last-child { padding-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .job .when { display: block; font: 12.5px var(--mono); color: var(--accent); }
+  .job b { display: block; margin-top: 6px; font: 600 19px/1.25 var(--display); }
+  .job .org { display: block; margin-top: 2px; color: var(--ink); font-size: 15px; }
+  .job p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 900px) { .tl { grid-template-columns: 1fr; gap: 40px; } }
+
   .contact { text-align: left; border-bottom: 0; }
   .contact h2 { max-width: 16ch; }
   .who { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; margin-top: 28px; }
@@ -200,6 +216,8 @@
     <li><a href="#courses">Courses</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#ccf">CCF</a></li>
+    <li><a href="#industry">Industry</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li class="opt"><a href="#results">Results</a></li>
     <li class="opt"><a href="#code">Code</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -339,6 +357,45 @@
     <div class="facility">
       <h3>Facility</h3>
       <div class="chips"><span>2 Rittal smart racks</span><span>Eaton 93PR 75 kVA online UPS</span><span>Blue Star 11 TR centralized AC</span><span>Kirloskar 200 kVA automatic (AMF) generator</span></div>
+    </div>
+  </section>
+
+  <section id="industry">
+    <div class="eyebrow reveal">Industry-institute interaction</div>
+    <h2 class="reveal">Industry-sponsored research and projects.</h2>
+    <p class="lede reveal">I have led about 30 industry automation and applied-AI projects with student and faculty teams, from problem scoping to deployed prototypes.</p>
+    <div class="kpis reveal">
+      <div class="kpi"><b>~30</b><span>Industry projects</span><small>automation and applied AI</small></div>
+      <div class="kpi"><b>7</b><span>Industry partners</span><small>plus courses with Informatica and AMD</small></div>
+      <div class="kpi"><b>2×</b><span>Best Project</span><small>Samsung worklets</small></div>
+    </div>
+    <div class="areas">
+      <article class="area reveal"><h3>Samsung R&amp;D Institute India (SRI-B)</h3><p>On-device DNN optimization for low-power smartphones; Samsung worklets (3 teams); co-delivered the course Embedded Intelligent Systems.</p><span class="with">SPOC, on-device optimization vertical · worklets won Best Project twice</span></article>
+      <article class="area reveal"><h3>NVIDIA</h3><p>AI-VQA benchmark for visual question answering.</p><span class="with">SPOC and guide</span></article>
+      <article class="area reveal"><h3>Dana (Spicer)</h3><p>Industry automation projects (7 teams).</p><span class="with">SPOC and principal mentor</span></article>
+      <article class="area reveal"><h3>Dvara</h3><p>AI/ML in the finance domain.</p><span class="with">SPOC and principal mentor</span></article>
+      <article class="area reveal"><h3>Magna</h3><p>Hardware-agnostic model optimization and deployment on NVIDIA Thor, NVIDIA Orin, Qualcomm and Texas Instruments platforms.</p><span class="with">SPOC and principal mentor</span></article>
+      <article class="area reveal"><h3>MediCodio; SDM Dental</h3><p>Healthcare AI projects (1 team each).</p><span class="with">SPOC</span></article>
+    </div>
+    <p class="note reveal">Also co-delivered industry courses: DICS with Informatica, and Optimization on High-Performance Computing with AMD, Bangalore.</p>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow reveal">Work experience</div>
+    <h2 class="reveal">Industry and academia.</h2>
+    <p class="lede reveal">12 years in academia at KLE Technological University, and five years in the software industry before and between.</p>
+    <div class="tl">
+      <div>
+        <h3 class="reveal">Academic · KLE Technological University</h3>
+        <div class="job reveal"><span class="when">May 2024 – present</span><b>Associate Professor</b><span class="org">School of Computer Science &amp; Engineering, KLE Technological University, Hubballi</span><p>Research Coordinator for the school and Coordinator of the Central Computing Facility. Teaching and research in Generative AI, LLM optimization and embedded intelligence.</p></div>
+        <div class="job reveal"><span class="when">Aug 2012 – Jul 2023</span><b>Research Consultant &amp; Assistant Professor</b><span class="org">Department of CSE, KLE Technological University, Hubballi</span><p>Research on DNN quantization, pruning and compression for embedded vision, leading to the Ph.D. SPOC for the Samsung on-device optimization vertical and other industry projects.</p></div>
+      </div>
+      <div>
+        <h3 class="reveal">Industry</h3>
+        <div class="job reveal"><span class="when">Aug 2023 – Apr 2024</span><b>Lead Consultant</b><span class="org">HCLTech, Chennai</span></div>
+        <div class="job reveal"><span class="when">Sep 2010 – Jan 2012</span><b>Senior Software Engineer</b><span class="org">Wipro Technologies, Bangalore</span><p>ETL developer (Informatica) in the manufacturing domain, with Oracle and Java; requirement gathering, ETL design and end-to-end testing.</p></div>
+        <div class="job reveal"><span class="when">Sep 2007 – Sep 2010</span><b>Software Engineer</b><span class="org">Patni Computer Systems, Mumbai</span><p>Data warehousing and client/server development (Informatica, PowerBuilder, SQL Server, .NET).</p></div>
+      </div>
     </div>
   </section>
 
