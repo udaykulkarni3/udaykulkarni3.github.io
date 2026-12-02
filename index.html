@@ -189,8 +189,8 @@
 
   <section id="research">
     <div class="eyebrow reveal">Research</div>
-    <h2 class="reveal">Research areas</h2>
-    <p class="lede reveal">Making large models smaller, faster and deployable, from edge devices to multi-GPU clusters, and building reliable RAG and agentic systems on top of them.</p>
+    <h2 class="reveal">Major research areas</h2>
+    <p class="lede reveal" style="max-width: 78ch">My doctoral research asks how deep neural networks can run on memory- and power-constrained embedded devices without giving up accuracy. I designed QF-MobileNet, a quantization-friendly redesign of MobileNet that removes redundancy and reduces the accuracy lost when a model is quantized. On ImageNet it needs 32% fewer parameters and 30% fewer multiply-accumulate operations than the baseline, with about 5% lower quantization loss. A follow-on hybrid pipeline, HOQF-M, prunes the network by slimming and then quantizes it to 4 bits, cutting model size by a further 45% for a 2% accuracy cost. I now carry the same approach into large language models, vision-language models, retrieval-augmented generation and agentic systems.</p>
     <div class="areas">
       <article class="area reveal"><h3>LLM and SLM optimization</h3><p>Post-training and quantization-aware training (INT8/INT4, outlier-aware, mixed precision), pruning, knowledge distillation, LoRA/QLoRA and efficient inference serving.</p></article>
       <article class="area reveal"><h3>Generative AI</h3><p>Large and small language models, vision-language models, diffusion and text-to-image generation, GANs and prompt optimization.</p></article>
