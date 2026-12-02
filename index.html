@@ -218,8 +218,6 @@
     <li><a href="#ccf">CCF</a></li>
     <li><a href="#industry">Industry</a></li>
     <li><a href="#experience">Experience</a></li>
-    <li class="opt"><a href="#results">Results</a></li>
-    <li class="opt"><a href="#code">Code</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -399,61 +397,6 @@
     </div>
   </section>
 
-  <section id="results">
-    <div class="eyebrow reveal">Results</div>
-    <h2 class="reveal">A quarter of the size, 24% faster.</h2>
-    <p class="lede reveal">The 8-bit build keeps accuracy above the baseline while cutting memory from 3.2 GB to 1.2 GB. The 4-bit build goes to 65 MB for a 0.9-point accuracy cost.</p>
-
-    <div class="metrics" id="metrics"></div>
-
-    <div class="tablewrap reveal">
-      <table>
-        <thead><tr><th>Model</th><th>Accuracy (%)</th><th>Size (MB)</th><th>Latency (ms)</th><th>Memory (GB)</th></tr></thead>
-        <tbody>
-          <tr><td>Baseline LCM</td><td>91.2</td><td>420</td><td>55</td><td>3.2</td></tr>
-          <tr><td>LoRA adapted</td><td>92.7</td><td>440</td><td>58</td><td>3.4</td></tr>
-          <tr><td>LoRA + PTQ (8-bit)</td><td>91.9</td><td>110</td><td>42</td><td>1.2</td></tr>
-          <tr><td>LoRA + PTQ (4-bit)</td><td>90.3</td><td>65</td><td>35</td><td>0.9</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="src">Figures from Table 2 of the paper. Trained on LibriSpeech; the paper's runs used an NVIDIA DGX H100.</p>
-  </section>
-
-  <section id="code">
-    <div class="two">
-      <div>
-        <div class="eyebrow reveal">Code</div>
-        <h2 class="reveal">Built to be re-run.</h2>
-        <p class="lede reveal">The implementation covers all three phases end to end, with one config file for every hyperparameter and scripts to reproduce the paper's tables.</p>
-        <div class="chips reveal">
-          <span>Python</span><span>PyTorch</span><span>T5</span><span>Wav2Vec 2.0</span><span>LoRA</span>
-          <span>Post-training quantization</span><span>InfoNCE</span><span>LibriSpeech</span>
-        </div>
-        <div class="repos">
-          <div class="repo reveal"><div><b>Compress-to-Adapt</b><p>Pretraining, LoRA fine-tuning, quantization and evaluation scripts. MIT licensed.</p></div><span class="pill">private</span></div>
-          <a class="repo reveal" href="https://github.com/udaykulkarni3/udaykulkarni3.github.io" target="_blank" rel="noopener"><div><b>udaykulkarni3.github.io</b><p>The source for this site.</p></div><span class="pill">public</span></a>
-        </div>
-      </div>
-      <div class="reveal">
-        <pre aria-label="Example usage"><code>from src.models import LargeConceptModel
-from src.lora import inject_lora
-from src.quantization import quantize_model
-
-model = LargeConceptModel()
-
-# Phase 2: low-rank adapters
-model = inject_lora(model, rank=8, alpha=16.0)
-
-# Phase 3: post-training quantization
-model_8bit = quantize_model(model, bit_width=8,
-                            per_channel=True)
-model_4bit = quantize_model(model, bit_width=4,
-                            per_channel=True)</code></pre>
-      </div>
-    </div>
-  </section>
-
   <section id="contact" class="contact">
     <div class="eyebrow reveal">Contact</div>
     <div class="who reveal">
@@ -481,38 +424,6 @@ model_4bit = quantize_model(model, bit_width=4,
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-// Results: small multiples, one per metric (data: paper Table 2)
-const MODELS = ['Baseline', 'LoRA', 'LoRA + 8-bit', 'LoRA + 4-bit'];
-const METRICS = [
-  { name: 'Accuracy', unit: '%', note: 'higher is better', v: [91.2, 92.7, 91.9, 90.3], min: 88, max: 93 },
-  { name: 'Model size', unit: ' MB', note: 'lower is better', v: [420, 440, 110, 65], min: 0, max: 440 },
-  { name: 'Latency', unit: ' ms', note: 'lower is better', v: [55, 58, 42, 35], min: 0, max: 58 },
-  { name: 'Memory', unit: ' GB', note: 'lower is better', v: [3.2, 3.4, 1.2, 0.9], min: 0, max: 3.4 }
-];
-const host = document.getElementById('metrics');
-for (const m of METRICS) {
-  const card = document.createElement('div');
-  card.className = 'metric reveal';
-  const h = document.createElement('h3');
-  h.textContent = m.name;
-  const s = document.createElement('small');
-  s.textContent = m.note + (m.min ? ' · axis starts at ' + m.min + m.unit.trim() : '');
-  h.append(s);
-  const rows = document.createElement('div');
-  rows.className = 'rows';
-  m.v.forEach((val, i) => {
-    const row = document.createElement('div'); row.className = 'row';
-    const lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = MODELS[i];
-    const track = document.createElement('div'); track.className = 'track';
-    const bar = document.createElement('div'); bar.className = 'bar b' + i;
-    bar.style.width = ((val - m.min) / (m.max - m.min) * 100).toFixed(1) + '%';
-    track.append(bar);
-    const v = document.createElement('span'); v.className = 'val'; v.textContent = val + m.unit;
-    row.append(lab, track, v); rows.append(row);
-  });
-  card.append(h, rows); host.append(card);
-}
-
 // Courses: each course is a GitHub organization; an entry is [repo, title, team, language, how it works].
 // An empty last field marks a private repository, which is listed by name only.
 const PROJECTS = [
