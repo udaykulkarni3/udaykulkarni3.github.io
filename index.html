@@ -64,6 +64,11 @@
   .bar { height: 100%; border-radius: 99px; transform-origin: left center; }
   .b0 { background: var(--base); } .b1 { background: #8fa3c7; } .b2 { background: var(--accent); } .b3 { background: var(--accent2); }
 
+  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 44px; }
+  .area { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .area h3 { font-size: 18px; }
+  .area p { color: var(--muted); margin: 10px 0 0; font-size: 15px; }
+  .sub { margin-top: 88px; }
   .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 52px; }
   .phase, .two > *, .hero > *, .metric { min-width: 0; }
   .phase { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; transition: transform .25s, border-color .25s; }
@@ -184,6 +189,18 @@
 
   <section id="research">
     <div class="eyebrow reveal">Research</div>
+    <h2 class="reveal">Research areas</h2>
+    <p class="lede reveal">Making large models smaller, faster and deployable, from edge devices to multi-GPU clusters, and building reliable RAG and agentic systems on top of them.</p>
+    <div class="areas">
+      <article class="area reveal"><h3>LLM and SLM optimization</h3><p>Post-training and quantization-aware training (INT8/INT4, outlier-aware, mixed precision), pruning, knowledge distillation, LoRA/QLoRA and efficient inference serving.</p></article>
+      <article class="area reveal"><h3>Generative AI</h3><p>Large and small language models, vision-language models, diffusion and text-to-image generation, GANs and prompt optimization.</p></article>
+      <article class="area reveal"><h3>Retrieval-augmented generation</h3><p>Text and multimodal RAG, embedding and vector-store design, legal and domain-specific retrieval, and evaluation of grounding and answer quality.</p></article>
+      <article class="area reveal"><h3>Agentic AI</h3><p>Autonomous language agents, tool use, hierarchical memory, planning and loop control, and multi-agent workflows.</p></article>
+      <article class="area reveal"><h3>Edge and embedded AI</h3><p>Model compression for smartphones and embedded boards, on-device inference and neural architecture search.</p></article>
+      <article class="area reveal"><h3>Computer vision</h3><p>Classification, detection, super-resolution, inpainting and heritage-site digitization.</p></article>
+      <article class="area reveal"><h3>HPC for AI</h3><p>Running NVIDIA DGX systems and multi-GPU workstations for large-model training.</p></article>
+    </div>
+    <div class="eyebrow reveal sub">Featured project</div>
     <h2 class="reveal">Compress to Adapt</h2>
     <p class="lede reveal">LoRA and quantization-based optimization for scalable Large Concept Models on multimodal data. With Sunil V. Gurlahosur and Meena S.M. A three-phase pipeline that takes a text-and-audio model from pretraining to a deployable 4-bit build.</p>
 
