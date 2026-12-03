@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uday Kulkarni · Efficient multimodal models</title>
-<meta name="description" content="Uday Kulkarni, KLE Technological University. Research on LoRA and quantization for scalable Large Concept Models on multimodal data.">
+<title>Dr. Uday Kulkarni · Efficient AI</title>
+<meta name="description" content="Dr. Uday Kulkarni, Associate Professor at KLE Technological University. Research on efficient AI: quantization, pruning and distillation for edge devices and large language models.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -283,30 +283,6 @@
       <article class="area reveal"><h3>Computer vision</h3><p>Classification, detection, super-resolution, inpainting and heritage-site digitization.</p></article>
       <article class="area reveal"><h3>HPC for AI</h3><p>Running NVIDIA DGX systems and multi-GPU workstations for large-model training.</p></article>
     </div>
-    <div class="eyebrow reveal sub">Featured project</div>
-    <h2 class="reveal">Compress to Adapt</h2>
-    <p class="lede reveal">LoRA and quantization-based optimization for scalable Large Concept Models on multimodal data. With Sunil V. Gurlahosur and Meena S.M. A three-phase pipeline that takes a text-and-audio model from pretraining to a deployable 4-bit build.</p>
-
-    <div class="phases">
-      <article class="phase reveal">
-        <div class="n">PHASE 01</div>
-        <h3>Multimodal pretraining</h3>
-        <p>A T5 text encoder and a Wav2Vec 2.0 audio encoder, joined by cross-attention fusion and aligned with a contrastive InfoNCE loss plus masked language and masked audio modelling.</p>
-        <code class="eq">L = λ₁·L_contrastive + λ₂·L_MLM + λ₃·L_MAM</code>
-      </article>
-      <article class="phase reveal">
-        <div class="n">PHASE 02</div>
-        <h3>LoRA adaptation</h3>
-        <p>Trainable low-rank matrices are injected into the query and value projections of self-attention and the query projection of cross-attention. Only about 1.2% of parameters are trained.</p>
-        <code class="eq">Ŵ = W + BA,  A ∈ ℝ^(r×d), B ∈ ℝ^(d×r)</code>
-      </article>
-      <article class="phase reveal">
-        <div class="n">PHASE 03</div>
-        <h3>Post-training quantization</h3>
-        <p>Weights are converted to 8-bit or 4-bit integers with per-channel or per-tensor scaling. No retraining is needed after the LoRA step.</p>
-        <code class="eq">scaleᵢ = (max Wᵢ − min Wᵢ) / (2ᵇ − 1)</code>
-      </article>
-    </div>
   </section>
 
   <section id="cair">
@@ -511,7 +487,6 @@
           <a class="btn primary" href="mailto:uday_kulkarni@kletech.ac.in">uday_kulkarni@kletech.ac.in</a>
           <a class="btn" href="tel:+919742281504">+91 97422 81504</a>
           <a class="btn" href="https://github.com/udaykulkarni3" target="_blank" rel="noopener">GitHub</a>
-          <button class="btn" id="cite" type="button">Copy citation</button>
         </div>
       </div>
     </div>
@@ -792,23 +767,6 @@ cairPanels.forEach((p, i) => {
   cairTabs.append(b);
 });
 showCair(cairPanels[0]);
-
-// Citation
-const BIB = [
-  '@article{kulkarni2025compress,',
-  '  title   = {Compress to Adapt: LoRA and Quantization-Based Optimization for Scalable Large Concept Models for Multi Modal Data},',
-  '  author  = {Kulkarni, Uday and Gurlahosur, Sunil V. and S.M, Meena},',
-  '  journal = {arXiv preprint},',
-  '  year    = {2025},',
-  '  note    = {KLE Technological University, Hubbali, Karnataka, India}',
-  '}'
-].join('\n');
-const citeBtn = document.getElementById('cite');
-citeBtn.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(BIB); citeBtn.textContent = 'Citation copied'; }
-  catch (e) { citeBtn.textContent = 'Copy failed'; }
-  setTimeout(() => { citeBtn.textContent = 'Copy citation'; }, 2000);
-});
 
 // Motion: page is fully visible without GSAP or with reduced motion
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
