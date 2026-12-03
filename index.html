@@ -188,7 +188,9 @@
   .job p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
   @media (max-width: 900px) { .tl { grid-template-columns: 1fr; gap: 40px; } }
 
-  .fa { margin-top: 64px; }
+  .fa { margin-top: 40px; }
+  .fa[hidden] { display: none; }
+  #cairtabs { margin-top: 44px; }
   .fa .fatag { font: 500 12px var(--mono); letter-spacing: .12em; color: var(--accent); }
   .fa > h3 { font-size: clamp(22px, 2.4vw, 30px); margin-top: 8px; }
   .fa .theme { margin: 30px 0 0; font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -309,35 +311,37 @@
     <h2 class="reveal">AI in industrial automation.</h2>
     <p class="lede reveal">At the Centre for AI Research (CAIR), the Intelligent Industrial Automation domain is organised into two focus areas, four research themes and eight research topics, with a three-year plan for 2027–2030.</p>
     <div class="kpis reveal">
-      <div class="kpi"><b>2</b><span>Focus areas</span><small>FA4 and FA5</small></div>
+      <div class="kpi"><b>2</b><span>Focus areas</span><small>FA1 and FA2</small></div>
       <div class="kpi"><b>4</b><span>Research themes</span><small>two per focus area</small></div>
       <div class="kpi"><b>8</b><span>Research topics</span><small>four per focus area</small></div>
       <div class="kpi"><b>3 yrs</b><span>Plan</span><small>2027–2030</small></div>
     </div>
 
-    <div class="fa">
-      <div class="fatag reveal">FOCUS AREA 4</div>
+    <div class="ctabs" id="cairtabs" role="tablist" aria-label="CAIR focus areas"></div>
+
+    <div class="fa" data-tab="Focus Area 1">
+      <div class="fatag reveal">FOCUS AREA 1</div>
       <h3 class="reveal">Intelligent Inspection &amp; Asset Reliability</h3>
-      <div class="theme reveal">Theme 4.1 · Inline Quality Monitoring &amp; Process Feedback</div>
+      <div class="theme reveal">Theme 1.1 · Inline Quality Monitoring &amp; Process Feedback</div>
       <div class="areas">
         <article class="area reveal"><h3>Explainable Quality Intelligence and Safe Corrective Recommendations</h3><p><b>Problem.</b> Confirm vision-based defects across consecutive frames.</p><p><b>Approach.</b> A camera watches the print nozzle and a YOLO11-S model, trained on 6,454 images, detects seven defect types. A defect must persist for 2–4 frames before it is raised. SHAP attribution explains the likely cause, and corrections stay inside the machine's safe limits.</p><p><b>Outcome.</b> Human-approved process changes within machine safety limits.</p></article>
         <article class="area reveal"><h3>AI-Based Non-Destructive Quality Assessment</h3><p><b>Problem.</b> Assess component quality without damaging the part.</p><p><b>Approach.</b> Thermal and spectral imaging with ultrasonic and electromagnetic signals, fused by physics-informed AI.</p><p><b>Outcome.</b> Estimates of adhesion, defect location, class, severity and uncertainty.</p></article>
       </div>
-      <div class="theme reveal">Theme 4.2 · Multi-Sensor Condition Monitoring &amp; Fault Prediction</div>
+      <div class="theme reveal">Theme 1.2 · Multi-Sensor Condition Monitoring &amp; Fault Prediction</div>
       <div class="areas">
         <article class="area reveal"><h3>Embodied Multi-Sensor AI for Closed-Loop Adaptive Cycle Control</h3><p><b>Problem.</b> Assess CNC machining via vibration, sound, power, force and temperature.</p><p><b>Approach.</b> A joint project with CARR Lab on a CNC machining centre: sensors feed a data pipeline, AI models predict tool condition and quality, and decisions adjust feed, speed and depth. Planned over 24 months.</p><p><b>Outcome.</b> Real-time machine adjustment informed by new sensor data.</p></article>
         <article class="area reveal"><h3>Early Fault Detection and RUL Prediction for Rotating Equipment</h3><p><b>Problem.</b> Detect bearing faults early from vibration and operating conditions.</p><p><b>Approach.</b> A motor, shaft and bearing test rig with seeded faults. Vibration features feed fault diagnosis and a hybrid remaining-useful-life model with a calibrated interval, tested across five experimental campaigns.</p><p><b>Outcome.</b> Earlier maintenance decisions and fewer unplanned failures.</p></article>
       </div>
     </div>
 
-    <div class="fa">
-      <div class="fatag reveal">FOCUS AREA 5</div>
+    <div class="fa" data-tab="Focus Area 2">
+      <div class="fatag reveal">FOCUS AREA 2</div>
       <h3 class="reveal">Edge-Deployable AI for Real-Time Industrial Operation</h3>
-      <div class="theme reveal">Theme 5.1 · Real-Time Model Optimisation for Edge Devices</div>
+      <div class="theme reveal">Theme 2.1 · Real-Time Model Optimisation for Edge Devices</div>
       <div class="areas">
         <article class="area reveal"><h3>Memory-Aware Optimisation of SLMs for Extreme-Edge Deployment</h3><p><b>Problem.</b> Fit language and speech models on tiny devices, with memory as the main limit.</p><p><b>Approach.</b> Profile where memory goes when text and speech models run on-device, design a method that cuts memory while keeping accuracy, and validate it on an on-device voice assistant such as voice-controlled HVAC.</p><p><b>Outcome.</b> Small models that fit on-device and still understand text and voice well.</p></article>
       </div>
-      <div class="theme reveal">Theme 5.2 · Cross-Platform Model Optimisation</div>
+      <div class="theme reveal">Theme 2.2 · Cross-Platform Model Optimisation</div>
       <div class="areas">
         <article class="area reveal"><h3>Hardware-Aware NAS with Transferable Cost Predictors</h3><p><b>Problem.</b> Search architectures once, with cost predictors that transfer across accelerators.</p><p><b>Approach.</b> Builds on CAIR's multi-objective neural architecture search. Today each search is tied to one hardware target; the aim is cost predictors that carry over to new accelerators.</p><p><b>Outcome.</b> One search finds good architectures for many edge devices.</p></article>
         <article class="area reveal"><h3>Hardware-Agnostic Edge AI with Deterministic Performance</h3><p><b>Problem.</b> Run one language or speech model on any device with predictable response time.</p><p><b>Approach.</b> Measure latency and jitter for the same models across many devices, then build one deployment layer with predictable timing and check worst-case response on a real-time voice assistant.</p><p><b>Outcome.</b> Voice and text assistants that always respond on time.</p></article>
@@ -345,7 +349,7 @@
       </div>
     </div>
 
-    <div class="fa">
+    <div class="fa" data-tab="Three-year plan">
       <div class="fatag reveal">THREE-YEAR PLAN · 2027–2030</div>
       <h3 class="reveal">The challenges, and how we plan to solve them</h3>
       <div class="areas">
@@ -770,6 +774,20 @@ function showDb() {
 }
 dbin.addEventListener('input', showDb);
 showDb();
+
+// CAIR: focus areas as sub-tabs. Panels that start hidden skip the scroll-reveal animation.
+const cairTabs = document.getElementById('cairtabs'), cairPanels = [...document.querySelectorAll('#cair .fa')];
+function showCair(p) {
+  for (const x of cairPanels) x.hidden = x !== p;
+  for (const b of cairTabs.children) b.setAttribute('aria-selected', b.textContent === p.dataset.tab);
+}
+cairPanels.forEach((p, i) => {
+  if (i) p.querySelectorAll('.reveal').forEach(e => e.classList.remove('reveal'));
+  const b = mk('button', '', p.dataset.tab); b.type = 'button'; b.setAttribute('role', 'tab');
+  b.addEventListener('click', () => showCair(p));
+  cairTabs.append(b);
+});
+showCair(cairPanels[0]);
 
 // Citation
 const BIB = [
