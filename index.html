@@ -215,6 +215,7 @@
     <li><a href="#research">Research</a></li>
     <li><a href="#courses">Courses</a></li>
     <li><a href="#publications">Publications</a></li>
+    <li><a href="#database">Database</a></li>
     <li><a href="#ccf">CCF</a></li>
     <li><a href="#industry">Industry</a></li>
     <li><a href="#experience">Experience</a></li>
@@ -329,6 +330,32 @@
     <div class="count" id="pubcount" aria-live="polite"></div>
     <ol class="publist" id="publist"></ol>
     <button class="btn" id="pubmore" type="button">Show all</button>
+  </section>
+
+  <section id="database">
+    <div class="eyebrow reveal">Database</div>
+    <h2 class="reveal">KLETECH Dataset.</h2>
+    <p class="lede reveal">An ImageNet-style image database I created at KLE Technological University: everyday objects, photographed and organised into one folder per class. Counted from the dataset's Drive folder on 3 December 2026.</p>
+    <div class="kpis reveal">
+      <div class="kpi"><b>272</b><span>Classes</span><small>one folder per class</small></div>
+      <div class="kpi"><b>57,251</b><span>Images</span><small>52,311 JPEG · 4,573 PNG · 367 other</small></div>
+      <div class="kpi"><b>200</b><span>Typical class size</span><small>median; 190 classes have 200 or 201</small></div>
+      <div class="kpi"><b>627</b><span>Largest class</span><small>table_fan; smallest is 48</small></div>
+    </div>
+    <div class="metrics">
+      <div class="metric reveal"><h3>Classes by size <small>images per class</small></h3><div class="vbars" id="dbbars"></div></div>
+      <div class="metric reveal"><h3>Image formats <small>files</small></h3>
+        <div class="rows">
+          <div class="row"><span class="lab">JPEG</span><div class="track"><div class="bar b2" style="width:100%"></div></div><span class="val">52,311</span></div>
+          <div class="row"><span class="lab">PNG</span><div class="track"><div class="bar b2" style="width:8.7%"></div></div><span class="val">4,573</span></div>
+          <div class="row"><span class="lab">WebP</span><div class="track"><div class="bar b2" style="width:0.5%"></div></div><span class="val">277</span></div>
+          <div class="row"><span class="lab">AVIF and other</span><div class="track"><div class="bar b2" style="width:0.2%"></div></div><span class="val">90</span></div>
+        </div>
+      </div>
+    </div>
+    <input class="filter" id="dbfilter" type="search" placeholder="Find a class…" aria-label="Find a class">
+    <div class="count" id="dbcount" aria-live="polite"></div>
+    <div class="chips" id="dbclasses" style="margin-top: 16px"></div>
   </section>
 
   <section id="ccf">
@@ -664,6 +691,18 @@ document.getElementById('ccfrows').replaceChildren(...CCF.map(r => {
   else tr.append(...r.map(v => mk('td', '', v === '' ? '–' : String(v))));
   return tr;
 }));
+
+// KLETECH Dataset: class folder name and image count, largest first
+const DBC = 'table_fan:627|Spoon:601|toothbrush:600|handbag:504|Leaf:496|dumbell:427|Charger:401|Laptop:401|slippers:401|suitcase:401|Jacket:400|Knife:400|Pen:400|Shoes:400|Stapler:400|shampoo:356|potato:329|banana:300|Calculator:300|hoodie:271|Sharpener:269|shoe_rack:261|Rice_Cooker:251|Bath loofah:222|basket:217|Towel:216|claypot:215|Dates:215|wrist_watch:215|doorstopper:214|chips:213|basketball:210|bed:210|bone china mug:210|Earphones:210|Lunch box:210|Computer Mouse:207|USB:207|bottle cap:206|dragon fruit:204|electric_iron:203|heater coil:202|skirt:202|Thermometer:202|Alaram clock:201|Bags:201|bat:201|Belt:201|Bottle:201|box:201|Boxing gloves:201|burger:201|cake:201|cans:201|cat:201|chalk:201|cold_drinks:201|CURTAINS:201|Dairy:201|door mat:201|handfan:201|Mango:201|microcontroller:201|oranges:201|pants:201|Paper:201|pencil:201|phonecase:201|pouch:201|Printer:201|remote:201|Salt:201|School Bag:201|soap:201|Stationary items:201|T-shirt:201|umbrella:201|Watch:201|Water Bottle:201|Auto_Rikshaw:200|Axe:200|Backpack:200|Bangles:200|Barbell:200|Bicycle:200|binderclip:200|biscuit:200|biscuit_pack:200|Boxing_glove:200|Bracelet:200|brick:200|bucket:200|Bus:200|cap:200|Car_Jack:200|Cars:200|CCTVCamera:200|Ceiling Fan:200|Chairs:200|choclate:200|chopping board:200|Cloth Hanger:200|cloth peg:200|ClothClips:200|Coffee Mugs:200|coinpurse:200|Comb:200|Cricket Ball:200|Cricket bat:200|Currency Notes:200|cutter:200|deskbell:200|Dice:200|dog:200|Doughnut:200|dustbin:200|Earbuds:200|egg_tray:200|Eraser:200|excavator:200|facemask:200|fighter_jet:200|fire_extingusher:200|FLOWERS:200|football:200|fridge:200|frying pan:200|gas stove:200|hair_clip:200|Hairband:200|haircomb:200|Hammer:200|Handkerchief:200|handsanitizer:200|HAT:200|Headphones:200|Helmet:200|highlighter:200|hot_air_balloon:200|iron box:200|jam_jar:200|jeans:200|jewellery:200|Key:200|keyboard:200|Lamp:200|Lemons:200|Light_bulb:200|lipbalm:200|Lipstick:200|LunchBag:200|Marker:200|masala_powder:200|metal_washer:200|Microscope:200|mirror:200|Mobile:200|Mobile cover:200|Mop:200|mould:200|musical_notes:200|Nailcutter:200|Notebooks:200|nut:200|oats_and_nuts:200|Office chair:200|Onion:200|owl:200|paintbrush:200|pant:200|perfume:200|perfume_bottles:200|Photoframe:200|PHOTOFRAMES:200|pill:200|pillow:200|PipeWrench:200|pizza:200|plate:200|Plates:200|pomegranete:200|Projector:200|protractor:200|pulse-oximeter:200|punchhole:200|rats:200|Razor:200|Red Apple:200|REMOTE_CONTROL:200|Rubix Cube:200|Ruler:200|SANDALS:200|SCARF:200|Scissor Tool:200|Scissors:200|Scooter:200|Screw:200|Screw Driver:200|Sedan:200|shirt:200|shorts:200|Shuttle cock:200|Sink:200|SKATEBOARD:200|Smartphone:200|smartwatch:200|sofa:200|soft-toy:200|Spectacle case:200|spectacles:200|squirrel:200|sticky_notes:200|sunglasses:200|Sunglassess:200|Suttlecock:200|sword:200|Syringe:200|Tennis:200|TIE:200|Tiffin box:200|tin can:200|Tissue Box:200|toaster:200|Torch light:200|ToyCars:200|truck parts:200|Tshirts:200|ukelele:200|vaccum_cleaner:200|wall_clock:200|Wallets:200|Washing brush:200|water_bottles:200|Yogamat:200|gold ring:199|Mug:199|water jug:199|Microwave oven:198|CCTV_Camera:197|ERASER_P:197|Notebook:197|Pendrive:197|safety_cone:197|Telephone:196|Measuring Tape:195|Tripod Camera:194|teapot:193|table_lamp:190|Door Handle:186|socks:169|Agriculture:164|Kettle:161|Lighter:161|treadmill:161|door_handle:156|Service_Call_Bell_raw:144|Keychain:139|socket:130|tea_cup:114|Sailboat:102|Passenger Airplane:101|flower_vase:100|softdrink:100|TILES:100|barbells:99|hanger:99|rollingpin:99|ShoeBrush:99|lock:90|sharpner:88|Auto:52|ArmChair:48'.split('|').map(s => { const i = s.lastIndexOf(':'); return [s.slice(0, i), +s.slice(i + 1)]; });
+vbars('dbbars', { 'under 100': DBC.filter(c => c[1] < 100).length, '100–199': DBC.filter(c => c[1] >= 100 && c[1] < 200).length, '200–299': DBC.filter(c => c[1] >= 200 && c[1] < 300).length, '300–399': DBC.filter(c => c[1] >= 300 && c[1] < 400).length, '400+': DBC.filter(c => c[1] >= 400).length });
+const dbin = document.getElementById('dbfilter');
+function showDb() {
+  const q = dbin.value.trim().toLowerCase(), hit = DBC.filter(c => c[0].toLowerCase().includes(q));
+  document.getElementById('dbclasses').replaceChildren(...hit.map(c => mk('span', '', c[0] + ' · ' + c[1])));
+  document.getElementById('dbcount').textContent = hit.length + ' of ' + DBC.length + ' classes · ' + hit.reduce((a, c) => a + c[1], 0).toLocaleString('en') + ' images';
+}
+dbin.addEventListener('input', showDb);
+showDb();
 
 // Citation
 const BIB = [
