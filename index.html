@@ -457,11 +457,45 @@ const GENAI = [
   ['Team-A1', 'LawRAG: Hierarchy-Aware Legal RAG for Indian Courts', 'Team A1', 'Python', 'A retrieval-augmented generation system for Indian legal research. It ranks retrieved judgments by court hierarchy, answers with verifiable citations and checks the cases it cites.'],
   ['Team-A2', 'VLA Bot', 'Team A2', 'Python', 'A vision-language-action controller for a robot with a three-camera view. A fast YOLO mode handles real-time detection and obstacle avoidance; a slower vision-language model handles spatial reasoning. It takes natural-language commands and stops for people.']
 ].concat('A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 B1 B2 B3 B4 B5 B6 B7 B8 B9 B10 B11 B12 B13 B14 B15 B16'.split(' ').map(t => ['Team-' + t, 'Team ' + t, '', '', '']));
+// Machine Learning course projects (22ECAC303), from the course posters. No repositories, so the first field is empty.
+const ML = [
+  ['', 'Deep Learning Based Denoising of Chest X-ray Images Using DnCNN', 'Team 1 · A Div', '', 'A DnCNN learns to predict the Poisson noise in low-dose chest X-rays and subtracts it. A combined MSE and SSIM loss keeps anatomical edges sharp.'],
+  ['', 'Reinforcement Learning for Profit-Optimized Pricing: A Structured Simulation Study with Competitive Demand', 'Team 2 · A Div', '', 'Retail pricing as a Markov Decision Process over inventory, time, competitor price and demand, in a simulator with stochastic demand. Soft Actor-Critic and PPO beat contextual bandits and static pricing on profit.'],
+  ['', 'ConvKAN-Mixers: A New Deep Learning Architecture for Image Classification', 'Team 3 · A Div', '', 'Combines convolutional patch extraction, KAN-style functional layers and token mixing. Compared with eight baselines trained identically on CIFAR-10, CIFAR-100, FashionMNIST and Tiny-ImageNet.'],
+  ['', 'A Few-Shot Transfer-Learning Approach for Industrial Defect Detection Using YOLOv12', 'Team 4 · A Div', '', 'Staged transfer from YOLOv12n to YOLOv12s with oversampling of weak classes on MVTec AD. Reaches mAP@50 of 0.636 with 10 labelled images per defect class.'],
+  ['', 'A Hybrid Approach of Combining Temporal Difference and Monte Carlo Based Learning for Better Credit Assignment in MountainCar-v0', 'Team 5 · A Div', '', 'One-step TD updates run during the episode and Monte Carlo returns are blended into the same Q-table afterwards. The agent reaches the goal in fewer steps than pure TD or pure MC.'],
+  ['', 'Real-Time Detection of Plastic Waste in Oceans using YOLOv12', 'Team 6 · A Div', '', 'An attention-centric YOLOv12-L trained on 7,212 underwater images detects plastic waste and marine organisms together. The plastic class reaches mAP@50 of 0.962.'],
+  ['', "Multimodal Fusion of MRI, Clinical Vitals and Textual Notes for Alzheimer's Disease Diagnosis", 'Team 7 · A Div', '', 'A CNN for MRI, an MLP for vitals and TF-IDF features for clinical notes are fused with attention to classify four disease stages. 86% accuracy, with Grad-CAM explanations.'],
+  ['', 'Deep Learning Based Digital Restoration of Cultural Heritage Images Using U-Net Architecture', 'Team 8 · A Div', '', 'A U-Net trained with an MSE and SSIM loss deblurs artwork images from the Rijksmuseum dataset. SSIM of 0.924, ahead of Wiener deconvolution and Gaussian sharpening.'],
+  ['', 'Fine-Grained Fashion Classification Using Deep Neural Networks and Multimodal Learning', 'Team 9 · A Div', '', 'ResNet-50 image features and DistilBERT caption features are fused in a multi-head model that predicts 18 attributes at once. 91.58% mean validation accuracy on DeepFashion-Multimodal.'],
+  ['', 'A U-Net Approach for Denoising and Restoring Old Film Reels', 'Team 10 · A Div', '', 'A Residual U-Net trained progressively from low to high resolution removes scratches, grain and fading from film frames. PSNR 35.15 dB and SSIM 0.91.'],
+  ['', 'Evaluating Joint Denoising and Super-Resolution on MRI Using U-Net and SRCNN', 'Team 11 · A Div', '', 'A cascade: a U-Net denoises prostate MRI slices from fastMRI, then an SRCNN upscales them 4×. PSNR 35.85 dB and SSIM 0.91.'],
+  ['', 'Reinforcement Learning-Based Optimization for Taxi Ride Sharing', 'Team 12 · A Div', '', 'A PPO agent dispatches drivers and sets price multipliers in a custom pooling simulator built from NYC Yellow Taxi demand. It beats heuristic, greedy and DQN baselines.'],
+  ['', 'MobileNetV3-Based Skin Lesion Classification with Explainability and Uncertainty Estimation', 'Team 13 · A Div', '', 'MobileNetV3 classifies seven lesion types on HAM10000, with Grad-CAM for explanation and Monte Carlo Dropout for uncertainty. 85.1% accuracy, rising to 90.3% with selective prediction.'],
+  ['', 'A Robust ViT-T5 Multimodal Fusion Framework for Movie Genre Classification Under Missing-Modality Conditions', 'Team 14 · A Div', '', 'Fuses poster and plot features from transformer encoders on MM-IMDb. Micro-F1 is 0.69 with both inputs, 0.65 with text only and 0.60 with image only.'],
+  ['', 'A Comprehensive Evaluation of One vs Rest and One vs One Strategies on LeNet, MobileNetV2, and ResNet18 for Multiclass Handwritten Digit Classification', 'Team 15 · A Div', '', 'Trains 165 binary classifiers on MNIST. One-vs-Rest matches or beats One-vs-One at four to five times lower inference latency; ResNet18 with OvR reaches 99.27%.'],
+  ['', 'Data Augmentation for Rare Disease Medical Imaging Using Transformer Autoencoders', 'Team 1 · B Div', '', 'A masked autoencoder with 75% masking generates synthetic DermaMNIST images to balance rare classes. Macro-F1 of a DeiT-Tiny classifier improves from 0.54 to 0.57.'],
+  ['', 'Few Shot Recognition of Endangered Species From Wildlife Images', 'Team 2 · B Div', '', 'Siamese ConvNeXt-V2 embeddings matched by cosine similarity identify nearly 2,000 species from about ten images per class. 88.3% accuracy, and new species can be added without retraining.'],
+  ['', 'Renewable Energy Management In Microgrid Using Reinforcement Learning', 'Team 3 · B Div', '', 'Hourly load is reconstructed from monthly bills, NSGA-II sizes the solar and battery system, and a Soft Actor-Critic agent dispatches solar, battery, biogas and grid power in real time.'],
+  ['', 'ProtoGraph-Memory: Confidence-Aware Memory Augmentation for Few-Shot Learning', 'Team 5 · B Div', '', 'Estimates how reliable each class prototype is, retrieves related prototypes from a memory bank and blends them in through a gating network. Reports 90.21% on 5-way 1-shot MiniImageNet.'],
+  ['', 'Generalizable Denoising of CT Scans via Cross-Hospital Federated Representation Learning', 'Team 6 · B Div', '', 'Each hospital trains a ResUNet locally and shares only model weights. FedAvg does best on evenly distributed data (35.22 dB PSNR); FedProx is more stable when hospital data differs.'],
+  ['', 'MedNexus: An Integrated Framework for Evidence-Grounded Medical Question Answering', 'Team 7 · B Div', '', 'Rewrites follow-up questions, reuses validated answers from a semantic cache, retrieves evidence with FAISS and reranking, and applies confidence thresholds to limit hallucination.'],
+  ['', 'Comparative Analysis of Deep Learning and Multimodal Architectures for Zero-Shot Rare Disaster Recognition', 'Team 8 · B Div', '', 'A hybrid of ResNet50 and CLIP classifies seen disasters with a supervised head and unseen ones by cosine similarity to text prompts. Reports 98% seen and 99.62% unseen accuracy.'],
+  ['', 'High-Dimensional Text Classification using TF-IDF Features and Deep Neural Networks', 'Team 9 · B Div', '', '50,000-dimensional TF-IDF vectors feed a two-layer MLP with dropout and L2 regularization. 93% accuracy and 0.93 macro-F1 on 20 Newsgroups.'],
+  ['', 'Zero-Shot Traffic Classification for Unseen Applications Using CNN and Word2Vec', 'Team 10 · B Div', '', 'Encrypted flow features become tokens, are embedded with Word2Vec and encoded by a ResNet-1D. Unseen applications are classified by distance to class prototypes: 65.83% zero-shot accuracy on ISCX Scenario-B.'],
+  ['', 'A Hybrid Self-Learning Game-Playing Agent Integrating Tabular Q-Learning and Deep Q-Networks', 'Team 11 · B Div', '', 'One platform matches the algorithm to the task: tabular Q-learning for Taxi-v3 and FrozenLake, a Deep Q-Network for LunarLander, with saliency maps to explain decisions.'],
+  ['', 'High-Recall Melanoma Detection using Dual-Attention EfficientNet-B4 and Siamese Networks', 'Team 13 · B Div', '', 'EfficientNet-B4 with channel and spatial attention, a Siamese branch, focal loss and a recall-constrained threshold. 91.0% melanoma recall on a heavily imbalanced dataset.'],
+  ['', 'Customer Segmentation Using Gaussian Mixture Models And EM Algorithm', 'Team 14 · B Div', '', 'Recency, frequency and monetary features are clustered with a Gaussian Mixture Model fitted by EM. BIC and AIC select four segments, which become customer personas.'],
+  ['', 'Cross-AGMF: Cross-Attentive Gated Multimodal Fusion for Sentiment Analysis on MVSA-Single', 'Team 15 · B Div', '', 'RoBERTa text features and ViT image features are aligned with bidirectional cross-attention and combined by a gate that down-weights the unreliable modality. 80.84% accuracy.'],
+  ['', 'Automatic Radiology Report Generation from Chest X-Rays Using Dense-Net 121 and LSTM', 'B Div', '', 'DenseNet-121 encodes the X-ray and an LSTM writes the findings token by token. 82% token accuracy and 0.82 keyword F1.']
+];
 const COURSES = [
   { name: 'Generative AI', org: 'Gen-AI-Course-Project-26', items: GENAI,
     note: 'Generative AI course projects, one repository per team across divisions A and B.' },
   { name: 'Agentic AI', org: 'VII-Sem-Agentic-AI-2026', items: PROJECTS,
-    note: 'Agentic AI (26ECAC401), VII semester. Most projects follow one pattern: agents gather, draft and flag, and a named person approves before anything is released.' }
+    note: 'Agentic AI (26ECAC401), VII semester. Most projects follow one pattern: agents gather, draft and flag, and a named person approves before anything is released.' },
+  { name: 'Machine Learning', org: '', items: ML,
+    note: 'Machine Learning (22ECAC303) course projects that I guided, across divisions A and B. Each card is one team paper, summarised from its poster.' }
 ];
 function mk(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
 function link(n, href) { n.href = href; n.target = '_blank'; n.rel = 'noopener'; return n; }
@@ -473,13 +507,15 @@ function showCourse(c) {
   for (const b of document.getElementById('ctabs').children) b.setAttribute('aria-selected', b.textContent === c.name);
   const base = 'https://github.com/' + c.org;
   const note = document.getElementById('cnote');
-  note.replaceChildren(c.note + ' Organization: ', link(mk('a', '', c.org), base), '.');
+  if (c.org) note.replaceChildren(c.note + ' Organization: ', link(mk('a', '', c.org), base), '.');
+  else note.replaceChildren(c.note);
   plist.replaceChildren(); document.getElementById('priv').replaceChildren();
   for (const [repo, title, team, lang, desc] of c.items) {
     if (!desc) { document.getElementById('priv').append(link(mk('a', '', title === team || !team ? title : title + ' · ' + team), base + '/' + repo)); continue; }
-    const a = link(mk('a', 'proj'), base + '/' + repo);
+    const a = repo ? link(mk('a', 'proj'), base + '/' + repo) : mk('div', 'proj');
     a.dataset.q = (repo + ' ' + title + ' ' + team + ' ' + lang + ' ' + desc).toLowerCase();
-    a.append(mk('div', 'top', [team, lang].filter(Boolean).join(' · ')), mk('h3', '', title), mk('p', '', desc), mk('span', 'go', repo + ' ↗'));
+    a.append(mk('div', 'top', [team, lang].filter(Boolean).join(' · ')), mk('h3', '', title), mk('p', '', desc));
+    if (repo) a.append(mk('span', 'go', repo + ' ↗'));
     plist.append(a);
   }
   document.getElementById('privbox').hidden = !document.getElementById('priv').children.length;
@@ -490,7 +526,7 @@ function pfilter() {
   let n = 0;
   for (const a of plist.children) { const ok = a.dataset.q.includes(q); a.hidden = !ok; if (ok) n++; }
   const priv = document.getElementById('priv').children.length;
-  document.getElementById('pcount').textContent = n + ' of ' + plist.children.length + ' public projects' + (priv ? ' · ' + priv + ' private' : '');
+  document.getElementById('pcount').textContent = n + ' of ' + plist.children.length + ' projects' + (priv ? ' · ' + priv + ' private' : '');
 }
 for (const c of COURSES) {
   const b = mk('button', '', c.name); b.type = 'button'; b.setAttribute('role', 'tab');
