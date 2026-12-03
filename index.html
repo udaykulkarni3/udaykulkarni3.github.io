@@ -489,13 +489,64 @@ const ML = [
   ['', 'Cross-AGMF: Cross-Attentive Gated Multimodal Fusion for Sentiment Analysis on MVSA-Single', 'Team 15 · B Div', '', 'RoBERTa text features and ViT image features are aligned with bidirectional cross-attention and combined by a gate that down-weights the unreliable modality. 80.84% accuracy.'],
   ['', 'Automatic Radiology Report Generation from Chest X-Rays Using Dense-Net 121 and LSTM', 'B Div', '', 'DenseNet-121 encodes the X-ray and an LSTM writes the findings token by token. 82% token accuracy and 0.82 keyword F1.']
 ];
+// Machine Learning course papers accepted at conferences (2025 acceptance sheet): [title, team, conference keys]
+const CONF = {
+  CRM: '3rd Congress on Control, Robotics, and Mechatronics (CRM 2025), Warangal',
+  WCSC: '2nd World Congress on Smart Computing (WCSC 2025)',
+  ICCCT: '7th International Conference on Communication and Computational Technologies (ICCCT 2025), Goa',
+  SPIN: '12th International Conference on Signal Processing and Integrated Networks (SPIN 2025)',
+  ITAI: 'ITAI-2025, Gurugram',
+  PEIS: '3rd International Conference on Power Engineering and Intelligent Systems (PEIS 2025)',
+  INCOFT: 'INCOFT 2025, Pune',
+  ICCSCM: '14th International Conference on Computer Science and Computational Mathematics (ICCSCM 2025)',
+  WGL: 'a conference in Warangal (name not recorded)'
+};
+ML.push(...[
+  ['Colorectal Cancer Detection Using an Ensemble Model for Histopathological Image Classification', 'Team 11 · A Div', 'CRM WCSC'],
+  ['Underwater Object Detection using YOLO11 Architecture', 'Team 9 · B Div', 'CRM SPIN'],
+  ['HybridNetSlice: Leveraging Deep Learning for 5G Network Slice Prediction', 'Team 1 · F Div', 'ICCCT'],
+  ['Transformer-GAN Enhanced Rib Fracture Segmentation: Integrating Swin UNET3D with Adversarial Learning', 'Team 8 · F Div', 'CRM WCSC'],
+  ['Enhancing and Classification of Underwater Images using LightDehazeNet and Zero-Shot Learning', 'Team 7 · E Div', 'ITAI'],
+  ['Employee Attrition Prediction Using Ensemble Learning', 'Team 15 · A Div', 'CRM'],
+  ['One-Shot Person Re-Identification using YOLO11 based FaceNet Architecture', 'Team 10 · A Div', 'CRM'],
+  ['Facial Emotion Recognition and Engagement Level Analysis Using Vision Transformers', 'Team 11 · E Div', 'CRM WCSC'],
+  ['Cross-Modal Retrieval using BLIP and CLIP with Support from Stable Diffusion Models', 'Team 17 · A Div', 'WCSC'],
+  ['Aerial Image Analysis for Deforestation Monitoring Using Deep Learning Techniques', 'Team 10 · E Div', 'ICCCT'],
+  ['Speech-to-Text using seq2seq Models', 'Team 16 · A Div', 'CRM'],
+  ['Face Recognition and Expression Analysis using YOLO11 Architecture', 'Team 7 · B Div', 'ICCCT'],
+  ['A Comprehensive Survey on Metric-Based Few Shot Learning Techniques', 'Team 17 · F Div', 'CRM'],
+  ['Improving Robustness of DNNs against Adversarial Attacks using RAILS, Jacobian Regularization and Label Smoothing Methods', 'Team 6 · A Div', 'CRM'],
+  ['DeepFake Image Identification using MobileNetv4 Architecture', 'Team 11 · B Div', 'ICCCT'],
+  ['Detection of AI-Generated Faces Using a Novel RvAI Classifier Technique', 'Team 9 · A Div', 'CRM'],
+  ['Wildlife Conservation: Real-time Endangered Species Detection using YOLO11', 'Team 4 · C Div', 'SPIN'],
+  ['Hospital Readmission Risk Prediction using Ensemble Learning', 'Team 13 · D Div', 'WCSC'],
+  ['Visual Question Answering on the Indian Heritage in Digital Space Dataset Using the BLIP Model', 'Team 5 · A Div', 'WCSC'],
+  ['Efficient One-Shot Face Reenactment Framework Using StyleGAN2', 'Team 1 · B Div', 'ICCCT'],
+  ['Brain Tumor Segmentation using 3D UNET with FPN and Attention Mechanism', 'Team 13 · E Div', 'WGL'],
+  ['Video Understanding Using Temporal Action Localization', 'Team 15 · D Div', 'CRM'],
+  ['Brain Tumour Segmentation using Few-shot Learning', 'Team 4 · A Div', 'CRM'],
+  ['Weed Detection for Cotton Crop using YOLO11 with Soft-NMS', 'Team 8 · A Div', 'CRM'],
+  ['Security Challenges in 5G Networks: Intrusion Detection and Prevention', 'Team 5 · D Div', 'CRM'],
+  ['Ensemble and Attention Mechanisms for Fine Grained Image Recognition', 'Team 15 · E Div', 'CRM'],
+  ['Underwater Species Detection System using YOLO11 Architecture', 'Team 14 · E Div', 'WGL'],
+  ['Leveraging Transformer Models for Generating PL/SQL Queries', 'Team 5 · B Div', 'CRM'],
+  ['Real-Time Sign Language Gesture Recognition with Facial Expression Integration', 'Team 6 · E Div', 'CRM'],
+  ['Automatic Text Summarization using Pointer Generator Network', 'Team 3 · B Div', 'CRM'],
+  ['Leveraging Deep Learning Models for Multimodal Fashion Recommendation Systems', 'Team 5 · E Div', 'CRM'],
+  ['Optimizing Breast Cancer Detection Using Ensemble Method with Histopathological Images', 'Team 6 · C Div', 'CRM'],
+  ['5G and IoT Integration: Optimizing Connectivity for Massive Machine-Type Communication (mMTC)', 'Team 7 · D Div', 'ICCSCM'],
+  ['Poetry Generation using Transformer Based Model GPT-Neo', 'Team 13 · B Div', 'PEIS'],
+  ['Automated Image In-painting for Archaeological Monuments using Conditional Generative Adversarial Network Architecture', 'Team 14 · D Div', 'PEIS'],
+  ['Weather Forecasting using Ensemble Learning Technique', 'Team 3 · D Div', 'INCOFT'],
+  ['Weather Forecasting using Multilayer Perceptron Technique', 'Team 3 · D Div', 'INCOFT']
+].map(([title, team, keys]) => ['', title, team, 'Accepted 2025', 'Accepted at ' + keys.split(' ').map(k => CONF[k]).join(' and at ') + '.']));
 const COURSES = [
   { name: 'Generative AI', org: 'Gen-AI-Course-Project-26', items: GENAI,
     note: 'Generative AI course projects, one repository per team across divisions A and B.' },
   { name: 'Agentic AI', org: 'VII-Sem-Agentic-AI-2026', items: PROJECTS,
     note: 'Agentic AI (26ECAC401), VII semester. Most projects follow one pattern: agents gather, draft and flag, and a named person approves before anything is released.' },
   { name: 'Machine Learning', org: '', items: ML,
-    note: 'Machine Learning (22ECAC303) course projects that I guided, across divisions A and B. Each card is one team paper, summarised from its poster.' }
+    note: 'Machine Learning (22ECAC303) course papers. The first 29 cards are team papers I guided, summarised from their posters. Cards marked "Accepted 2025" are course papers accepted at conferences.' }
 ];
 function mk(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
 function link(n, href) { n.href = href; n.target = '_blank'; n.rel = 'noopener'; return n; }
