@@ -204,7 +204,7 @@
   .who { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; margin-top: 28px; }
   .who:not(:has(img)) { grid-template-columns: 1fr; }
   .who img { width: 220px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); }
-  .who h2 { margin-top: 0; max-width: none; }
+  .who h3 { font-size: clamp(24px, 3vw, 34px); }
   .who .role { margin: 14px 0 0; font-size: 18px; }
   .who address { font-style: normal; color: var(--muted); margin-top: 10px; max-width: 46ch; }
   @media (max-width: 700px) { .who { grid-template-columns: 1fr; gap: 24px; } .who img { width: 160px; } }
@@ -271,8 +271,8 @@
   </section>
 
   <section id="research">
-    <div class="eyebrow reveal">Research</div>
-    <h2 class="reveal">Major research areas</h2>
+    <div class="eyebrow reveal">Research · Major research areas</div>
+    <h2 class="reveal">Big models, made small.</h2>
     <p class="lede reveal" style="max-width: 78ch">My doctoral research asks how deep neural networks can run on memory- and power-constrained embedded devices without giving up accuracy. I designed QF-MobileNet, a quantization-friendly redesign of MobileNet that removes redundancy and reduces the accuracy lost when a model is quantized. On ImageNet it needs 32% fewer parameters and 30% fewer multiply-accumulate operations than the baseline, with about 5% lower quantization loss. A follow-on hybrid pipeline, HOQF-M, prunes the network by slimming and then quantizes it to 4 bits, cutting model size by a further 45% for a 2% accuracy cost. I now carry the same approach into large language models, vision-language models, retrieval-augmented generation and agentic systems.</p>
     <div class="areas">
       <article class="area reveal"><h3>LLM and SLM optimization</h3><p>Post-training and quantization-aware training (INT8/INT4, outlier-aware, mixed precision), pruning, knowledge distillation, LoRA/QLoRA and efficient inference serving.</p></article>
@@ -310,8 +310,8 @@
   </section>
 
   <section id="cair">
-    <div class="eyebrow reveal">CAIR Research</div>
-    <h2 class="reveal">AI in industrial automation.</h2>
+    <div class="eyebrow reveal">CAIR Research · AI in industrial automation</div>
+    <h2 class="reveal">AI on the factory floor.</h2>
     <p class="lede reveal">At the Centre for AI Research (CAIR), the Intelligent Industrial Automation domain is organised into two focus areas, four research themes and eight research topics, with a three-year plan for 2027–2030.</p>
     <div class="kpis reveal">
       <div class="kpi"><b>2</b><span>Focus areas</span><small>FA1 and FA2</small></div>
@@ -370,8 +370,8 @@
   </section>
 
   <section id="courses">
-    <div class="eyebrow reveal">Courses</div>
-    <h2 class="reveal">Course projects.</h2>
+    <div class="eyebrow reveal">Courses · Course projects</div>
+    <h2 class="reveal">Students ship real AI.</h2>
     <p class="lede reveal">Team projects from my courses at KLE Technological University. Pick a course to see each project, how it works and where its code lives.</p>
     <div class="ctabs reveal" id="ctabs" role="tablist" aria-label="Courses"></div>
     <p class="lede" id="cnote"></p>
@@ -385,8 +385,8 @@
   </section>
 
   <section id="publications">
-    <div class="eyebrow reveal">Publications</div>
-    <h2 class="reveal">Publications and citations.</h2>
+    <div class="eyebrow reveal">Publications and citations</div>
+    <h2 class="reveal">995 citations and counting.</h2>
     <p class="lede reveal">Taken from my <a href="https://scholar.google.com/citations?user=RlDpIAUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a> on 2 December 2026. Journal articles and conference papers are listed separately below.</p>
     <div class="kpis reveal">
       <div class="kpi"><b>995</b><span>Citations</span><small>968 since 2021</small></div>
@@ -407,8 +407,8 @@
   </section>
 
   <section id="database">
-    <div class="eyebrow reveal">Database</div>
-    <h2 class="reveal">KLETECH Dataset.</h2>
+    <div class="eyebrow reveal">Database · KLETECH Dataset</div>
+    <h2 class="reveal">57,000 images, 272 classes.</h2>
     <p class="lede reveal">An ImageNet-style image database I created at KLE Technological University: everyday objects, photographed and organised into one folder per class. Counted from the dataset's Drive folder on 3 December 2026.</p>
     <div class="kpis reveal">
       <div class="kpi"><b>272</b><span>Classes</span><small>one folder per class</small></div>
@@ -433,8 +433,8 @@
   </section>
 
   <section id="ccf">
-    <div class="eyebrow reveal">Central Computing Facility</div>
-    <h2 class="reveal">The university's shared AI compute.</h2>
+    <div class="eyebrow reveal">Central Computing Facility · Shared AI compute</div>
+    <h2 class="reveal">75 GPUs, one facility.</h2>
     <p class="lede reveal">I coordinate the Central Computing Facility (CCF) at KLE Technological University. I maintain the infrastructure listed here and handle workstation allocation and access for faculty and student research groups. Inventory as on 2 December 2026.</p>
     <div class="kpis reveal">
       <div class="kpi"><b>2</b><span>NVIDIA DGX systems</span><small>8× H100 and 8× V100</small></div>
@@ -460,8 +460,8 @@
   </section>
 
   <section id="industry">
-    <div class="eyebrow reveal">Industry-institute interaction</div>
-    <h2 class="reveal">Industry-sponsored research and projects.</h2>
+    <div class="eyebrow reveal">Industry-institute interaction · Sponsored research and projects</div>
+    <h2 class="reveal">Research that industry uses.</h2>
     <p class="lede reveal">I have led about 30 industry automation and applied-AI projects with student and faculty teams, from problem scoping to deployed prototypes.</p>
     <div class="kpis reveal">
       <div class="kpi"><b>~30</b><span>Industry projects</span><small>automation and applied AI</small></div>
@@ -480,8 +480,8 @@
   </section>
 
   <section id="experience">
-    <div class="eyebrow reveal">Work experience</div>
-    <h2 class="reveal">Industry and academia.</h2>
+    <div class="eyebrow reveal">Work experience · Industry and academia</div>
+    <h2 class="reveal">Industry-trained, academia-driven.</h2>
     <p class="lede reveal">12 years in academia at KLE Technological University, and five years in the software industry before and between.</p>
     <div class="tl">
       <div>
@@ -500,10 +500,11 @@
 
   <section id="contact" class="contact">
     <div class="eyebrow reveal">Contact</div>
+    <h2 class="reveal">Let's build efficient AI.</h2>
     <div class="who reveal">
       <img src="WhatsApp%20Image%202024-07-30%20at%2007.59.05.jpeg" alt="Dr. Uday Kulkarni" width="220" height="275" onerror="this.remove()">
       <div>
-        <h2>Dr. Uday Kulkarni</h2>
+        <h3>Dr. Uday Kulkarni</h3>
         <p class="role">Associate Professor, School of Computer Science &amp; Engineering<br>Research Faculty, Edge AI group, CAIR Lab<br>Coordinator, Central Computing Facility</p>
         <address>KLE Technological University, Vidyanagar, Hubballi 580031, Karnataka, India</address>
         <div class="cta">
